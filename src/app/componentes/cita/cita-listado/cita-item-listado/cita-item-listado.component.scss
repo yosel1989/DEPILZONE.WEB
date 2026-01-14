@@ -1,0 +1,144 @@
+.titulo{
+    background-image: linear-gradient(#04a9f5, #04a9f5);
+    color: white;
+    border-radius: 5px;
+    word-wrap: break-word;
+    padding: 4px;
+    font-size: 10px;
+    margin-top: 3px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.tituloEstado{
+    color: white;
+    border-radius: 5px;
+    word-wrap: break-word;
+    padding: 4px;
+    font-size: 10px;
+    margin-top: 3px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.div-contenedor:hover{
+    background-color: #7cf0939e !important;
+
+    border-right: 15px solid rgb(228, 31, 31);
+    border-top: 15px solid rgb(31, 240, 83);
+}
+
+.div-contenedor{
+    border: 1px solid #04a9f5;
+    border-right: 15px solid rgb(228, 31, 31);
+    border-top: 15px solid rgb(31, 240, 83);
+
+    border-radius: 7px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 3px;
+    margin-bottom: 10px;
+}
+
+.div-col {
+    height: 100%;
+    padding-left: 9px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+.texto1 {
+    font-size: 10px;
+    color: black;
+}
+.textoRegistradorPor {
+    font-size: 8px;
+    color: black;
+}
+.fecha {
+    font-size: 8px;
+    color: blue;
+}
+
+
+
+//ESTILO DE BOTONES (MAQUINA)
+.selected,
+.selected:hover{
+    font-weight: bold;
+    border: 2px solid #71cffd;
+    background-color: #71cffd !important;
+    border-right: 15px solid;
+    border-top: 15px solid;
+}
+
+//ESTILO DE FOTO
+.rounded-circle2 {
+    width:50px;
+    height:50px;
+    object-fit:cover;
+    border-radius: 50%;
+}
+
+
+
+// TITULO PAGADO
+.tituloPagado {
+    width:100%;
+    text-align: center;
+    font-size: 10px;
+    color: white;
+    margin-top:-13px;
+    margin-left:5px;
+    background: transparent;
+}
+
+
+.vertical-text{
+    font-size: 10px;
+    font-weight: bold;
+    height: auto;
+    background: transparent;
+    padding: 0px 10px 0px 0px;
+    margin: 0;
+    text-align: center;
+    top: 0;
+    position: absolute;
+    width: 1px;
+    white-space: inherit;
+    word-wrap: break-word;
+    right: -13px;
+}
+.div-contenedor{
+  padding-left: 15px;
+  position: relative;
+}
+.encuesta{
+  width: 15px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: #fff;
+  border-radius: 0 0 0 6px;
+  overflow: hidden;
+  border-right: 1px solid #04a9f5;
+  display: flex;
+  flex-direction: column;
+  span{
+    width: 100%;
+    height: 50%;
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    color: #04a9f5;
+    &:first-child{
+      border-bottom: 1px solid #04a9f5;
+    }
+    &.active{
+      background-color: #0386c3;
+      color: #fff;
+    }
+  }
+}

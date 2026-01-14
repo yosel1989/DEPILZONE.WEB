@@ -1,0 +1,70 @@
+<form [formGroup]="frmPreferenteCliente">
+
+        <div class="modal-header card-header">
+            <h5 class="modal-title">Nuevo cliente</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+            (click)="cerrarModal()"><span aria-hidden="true">&times;</span></button>
+        </div>
+
+        <div class="modal-body card-body">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="radio radio-fill d-inline">
+                          <input type="radio" id="radio-fill-1" [value]=1 formControlName="optCliente" (change)="generarCliente(1)">
+                          <label for="radio-fill-1" class="cr">Importar desde preferente</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="radio radio-fill d-inline">
+                          <input type="radio" id="radio-fill-2" [value]=2 formControlName= "optCliente" (change)="generarCliente(2)">
+                          <label for="radio-fill-2" class="cr">Elegir Existente...</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLIENTE DESDE PREFERENTE -->
+                <div *ngIf="mostrarClienteDePreferente">
+                    <div class="form-row">
+                        <div class="form-group col-sm-12 col-md-12 col-lg-6">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend"><span class="input-group-text">Nombres </span></div><label type="text" class="form-control" >{{ nombres }}</label>
+                            </div>
+                        </div>
+                        <div class="form-group col-sm-12 col-md-12 col-lg-6">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend"><span class="input-group-text">Apellidos </span></div><label type="text" class="form-control" >{{ apellidos }}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-sm-12 col-md-12 col-lg-6">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend"><span class="input-group-text">Números </span></div><label type="text" class="form-control" >{{ numeros }}</label>
+                            </div>
+                        </div>
+                        <div class="form-group col-sm-12 col-md-12 col-lg-6">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend"><span class="input-group-text">Email </span></div><label type="text" class="form-control" >{{ email }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLIENTE EXISTENTE -->
+                <div *ngIf="mostrarClienteExistente">
+                    <div class="table table-sm-responsive">
+                        <table id="tablaPreferenteCliente" datatable [dtOptions]="optionsDtPreferentes"
+                        class="table table-sm table-hover display compact"></table>
+                    </div>
+                </div>
+
+        </div>
+
+        <div class="modal-footer card-footer">
+            <div class="form-row float-right">
+                <button type="button" class="btn btn-outline-primary" (click)="clientePreferenteGrabar()"><i class="feather icon-save"></i><span #spnGrabar>Grabar</span></button>
+            </div>
+        </div>
+    </form>

@@ -1,0 +1,222 @@
+<!-- MODAL PARA REGISTRO DE CITA -->
+<ng-template #modalCitaRegistro let-modal let-close="close">
+    <app-cita-registro [modal]="modalCitaRegistroRef"></app-cita-registro>
+</ng-template>
+
+<!-- MODAL EMISION DE TICKET -->
+<ng-template #modalComprobante let-modal let-close="close">
+    <app-tickets-emision
+        [idCita]="idCita"
+        [sede]="sede"
+        [modal]="modalComprobanteRef">
+    </app-tickets-emision>
+</ng-template>
+
+<!-- MODAL LISTA HISTORIAL CLINICO -->
+<ng-template #modalHistoriasClinicas let-modal let-close="close">
+  <app-cita-historias
+    [citas]="citas"
+    [modal]="modalListaHistorialClinicoRef">
+  </app-cita-historias>
+</ng-template>
+
+<!-- SPINNER -->
+<ngx-spinner
+    [template]="rutaImageSpinner">
+    <p style="color: white"> Cargando... </p>
+</ngx-spinner>
+
+<!-- FILTRO -->
+<div class="row sticky-header" stickyClass="header--sticky">
+  <div class="col-sm-12" >
+    <app-card [options]="false" cardTitle="LISTADO DE CITAS" >
+      <form  [formGroup]="frmFiltroGrilla">
+        <div class="form-row mb-2">
+          <div class="mb-2 col-12 col-lg-4">
+            <div class="form-floating form-start-icon">
+              <input id="filtroPacienteCelular" type="text" placeholder=" " class="form-control" formControlName="filtroPacienteCelular" (keyup.enter)="consultarCitaSede($event)" [ngClass]="{ 'is-invalid': submitted && f.filtroPacienteCelular.errors }">
+              <label for="filtroPacienteCelular">Filtrar por paciente o celular</label>
+              <span class="icon"><span class="dicon user m-auto"></span></span>
+            </div>
+          </div>
+          <div class="mb-2 col-12 col-lg-2">
+            <div class="form-floating form-start-icon">
+              <input id="filtroFecha" type="date" placeholder=" " class="form-control" formControlName="filtroFecha" (change)="obtenerCitas()" [ngClass]="{ 'is-invalid': submitted && f.filtroFecha.errors }">
+              <label for="filtroFecha">Fecha</label>
+              <span class="icon"><span class="dicon calendar m-auto"></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="form-row mb-2">
+          <div class="mb-2 col-6 col-lg-2">
+            <div class="form-floating form-start-icon">
+              <input id="horaDesde" type="time" placeholder=" " class="form-control" formControlName="horaDesde" (change)="obtenerCitas()" [ngClass]="{ 'is-invalid': submitted && f.horaDesde.errors }">
+              <label for="horaDesde">Hora desde</label>
+              <span class="icon"><span class="dicon o-clock m-auto"></span></span>
+            </div>
+          </div>
+          <div class="mb-2 col-6 col-lg-2">
+            <div class="form-floating form-start-icon">
+              <input id="horaHasta" type="time" placeholder=" " class="form-control" formControlName="horaHasta" (change)="obtenerCitas()"  [ngClass]="{ 'is-invalid': submitted && f.horaHasta.errors }">
+              <label for="horaHasta">Hora hasta</label>
+              <span class="icon"><span class="dicon o-clock m-auto"></span></span>
+            </div>
+          </div>
+          <div class="mb-2 col-12 col-lg-2">
+
+            <div class="form-floating form-start-icon">
+              <select class="custom-select" id="idSede" formControlName="idSede" (change)="consultarCitaSede($event)">
+                <option value="0">{{ loadingSede ? 'Cargando...' : 'Todos' }}</option>
+                <option *ngFor="let sede of collectionSede" [value]="sede.id">{{ sede.nombre }}</option>
+              </select>
+              <label for="idSede">Sede</label>
+              <span class="icon"><span class="dicon sede m-auto"></span></span>
+            </div>
+
+          </div>
+          <div class="mb-2 col-12 col-lg-2">
+
+            <div class="form-floating form-start-icon">
+              <select class="custom-select" id="idEstado" formControlName="idEstado" (change)="consultarCitaSede($event)">
+                <option value='0' select>TODOS</option>
+                <option *ngFor="let estado of maestroEstado" [value]="estado.value">{{ estado.estado }}</option>
+              </select>
+              <label for="idEstado">Estado</label>
+              <span class="icon"><span class="dicon alert-circle m-auto"></span></span>
+            </div>
+
+          </div>
+          <div class="mb-2 col-12 col-lg-2">
+            <div class="form-floating form-start-icon">
+              <select class="custom-select" id="tipocita" formControlName="tipocita"  name="tipocita" >
+                <option [value]="0" selected>---Seleccionar---</option>
+                <option [value]="tipoCita.id" *ngFor="let tipoCita of maestroTipoCita">{{tipoCita.nombre}}</option>
+              </select>
+              <label for="tipocita">Tipo de cita</label>
+              <span class="icon"><span class="dicon calendar-question m-auto"></span></span>
+            </div>
+          </div>
+          <div class="mb-2 col-12 col-lg-2">
+            <div class="form-floating form-start-icon">
+              <select class="custom-select" id="idServicio" formControlName="idServicio"  name="idServicio" >
+                <option [value]="0" selected>---Seleccionar---</option>
+                <option [value]="serv.id" *ngFor="let serv of servicios">{{serv.nombre}}</option>
+              </select>
+              <label for="idServicio">Tipo de servicio</label>
+              <span class="icon"><span class="dicon machine m-auto"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN DE CITAS -->
+        <div class="form-row" id="resumenes">
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag registrado"><span>Registrada</span><span class="ml-auto">{{ contarRegistrada }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag pendiente" ><span>Pendiente</span><span class="ml-auto">{{ contarPendiente }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag confirmada" ><span>Confirmada</span><span class="ml-auto">{{ contarConfirmada }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag reprogramada" ><span>Reprogramada</span><span class="ml-auto">{{ contarReprogramada }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag atendida" ><span>Atendida</span><span class="ml-auto">{{ contarAtendida }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag cancelada" ><span>Cancelada</span><span class="ml-auto">{{ contarCancelada }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag anulada" ><span>Anulada</span><span class="ml-auto">{{ contarAnulada }}</span></div>
+          </div>
+          <div class="mb-2 col-6 col-xs-6 col-sm-4 col-md-3">
+            <div class="label text-white tag total" ><span>TOTAL</span><span class="ml-auto">{{ contarTotal }}</span></div>
+          </div>
+        </div>
+
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<!-- BOTONERA ESCRITORIO -->
+<ul class="botonera-escritorio">
+    <li>
+        <button id="btnActualizar1"  type="button" class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Actualizar"        (click)= "obtenerCitas()">                      <i class="mdi mdi-sync"></i>     </button>
+        <button id="btnVer1"         type="button" class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Ver datos"         (click)= "citaVisualizar()">                    <i class="mdi mdi-eye-outline"></i>          </button>
+        <button  *ngIf="tiposPerfil.SA === idPerfil || tiposPerfil.ADMINISTRADOR === idPerfil || tiposPerfil.SISTEMAS === idPerfil || tiposPerfil.SUPERVISOR === idPerfil || tiposPerfil.GERENCIA === idPerfil" type="button" class="btn btn-secondary btn-icon"   [placement]="'bottom'" ngbTooltip="Exportar"         (click)= "exportar()" [disabled]="!exportarCollection.length">                    <i class="mdi mdi-file-excel"></i>          </button>
+        <button id="btnAtender1"     type="button" class="btn btn-primary bg-green-dark btn-icon"   [placement]="'bottom'" ngbTooltip="Atender"           (click)= "citaAtender()">                       <i class="far fa-hand-point-up"></i></button>
+        <button id="btnEditar1"      type="button" class="btn btn-warning btn-icon"   [placement]="'bottom'" ngbTooltip="Editar"            (click)= "citaEditar()">                     <i class="mdi mdi-square-edit-outline"></i></button>
+        <button id="btnComprobante1" type="button" class="btn btn-secondary btn-icon" [placement]="'bottom'" ngbTooltip="Emitir Comprobante"(click)= "citaComprobante(modalComprobante)">   <i class="fas fa-file-invoice"> </i></button>
+        <button id="btnImpTicket1"   type="button" class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Imprimir ticket"   (click)= "imprimirTicket()">                    <i class="fa fa-print"></i>         </button>
+        <button id="btnVer3"         type="button" class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Ver historias clinicas"         (click)= "modalHistorialClinico(modalHistoriasClinicas)" [disabled]="!citas.length"><i class="fas fa-heartbeat"></i></button>
+    </li>
+</ul>
+
+
+<!-- GRILLA -->
+<div class="row">
+  <div class="col-sm-12">
+    <!-- <ng-container *ngFor="let cita of citas"> -->
+    <app-cita-item-listado *ngFor="let cita of citas" [cita]="cita"></app-cita-item-listado>
+    <!-- </ng-container> -->
+  </div>
+</div>
+
+
+<!-- Menu Movil -->
+<div class="float-menu">
+  <button mat-fab color="primary" class="bg-primary" (click)="verOpciones()">
+    <mat-icon>settings</mat-icon>
+  </button>
+</div>
+<ng-template let-bottomSheetRef="bottomSheetRef" #menuMovil>
+  <div class="_content" >
+    <div class="_header">
+      <div class="px-4 pt-4 text-center">
+        <span class="d-inline-block topline"></span>
+        <p class="text-center text-white _title lead">Opciones</p>
+      </div>
+      <mat-divider class=""></mat-divider>
+    </div>
+
+    <mat-nav-list class="pt-0">
+      <a mat-list-item (click)= "obtenerCitas();cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-sync"></i>
+        <span class=" opt-title">Actualizar lista</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="citaAtender();cerrarOpciones();">
+        <i class="mat-list-icon far fa-hand-point-up"></i>
+        <span class=" opt-title">Atender cita</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="citaEditar();cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-square-edit-outline"></i>
+        <span class=" opt-title">Editar cita</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="citaComprobante(modalComprobante);cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-receipt"></i>
+        <span class=" opt-title">Emitir Comprobante</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="imprimirTicket();cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-printer-outline"></i>
+        <span class=" opt-title">Imprimir Ticket</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="citaVisualizar();cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-eye-outline"></i>
+        <span class=" opt-title">Ver datos</span>
+      </a>
+      <mat-divider></mat-divider>
+      <a mat-list-item (click)="modalHistorialClinico(modalHistoriasClinicas);cerrarOpciones();">
+        <i class="mat-list-icon mdi mdi-folder-plus-outline"></i>
+        <span class=" opt-title">Ver Historias Clinicas</span>
+      </a>
+    </mat-nav-list>
+  </div>
+</ng-template>

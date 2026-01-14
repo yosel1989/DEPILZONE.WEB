@@ -1,0 +1,75 @@
+<app-card [options]="false" [hidHeader]="true" style="margin-top: 0; margin-bottom: 0; padding: 0;">
+    <div class="form-row div-contenedor"
+        [style.border-top-color]="cita.colorPagado"
+        [style.border-right-color]="cita.colorTipoCliente"
+        [style.background-color] = "cita.colorTipoCita"
+        (click)="citaSeleccionar(cita)"
+        [attr.cita-id]="cita.idCita"
+        [attr.cliente-id]="cita.idCliente">
+
+        <h1 class="tituloPagado">
+          <span class="text-right">{{ cita.numeroCita }} - {{ cita.textoPagado }} - {{ cita.tipoCita }} </span>
+          <span class="text-left f-w-500">| Ficha: {{ cita.idFichaAdmision ? ('#'+cita.idFichaAdmision.toString().padStart(8,'0')) : 'No tiene' }}</span>
+        </h1>
+
+        <span class="encuesta"><span [class.active]="cita.satisfaccion">S</span><span [class.active]="cita.efectividad">E</span></span>
+
+        <div class="vertical-text" [style.color]="cita.colorTextoTipoCita">
+            {{cita.tipoCliente}}
+        </div>
+
+        <div class="form-group div-col col-4 col-sm-3 col-md-2 col-lg-2 col-xl-1">
+            <h6 class="tituloEstado" [style.background-color]="cita.colorEstado">{{ cita.estado }}</h6>
+            <h6 class="titulo">HORA Y MAQ.</h6> <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ cita.horaCita | date: 'HH:mm' }} - # {{ cita.idMaquina }}</span>
+            <h6 class="titulo">SEDE</h6>     <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ cita.sede }}</span>
+            <h6 class="titulo">REGISTRADO POR</h6>
+            <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ cita.usuario }}</span><br>
+            <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ cita.fechaRegistra | date: 'dd-MM-yyyy HH:mm' }}</span>
+        </div>
+
+        <div class="form-group div-col col-8 col-sm-9 col-md-4 col-lg-4 col-xl-2">
+            <h6 class="titulo">PACIENTE ( {{ cita.codigoPaciente }} ) - HC ( {{ cita.numeroHistoria }} )</h6>
+            <img class="rounded-circle2" style="width:20%;" [src]="obtenerImagenPaciente(cita.idGenero)"><br>
+            <i class="fas fa-circle text-c-green f-10"></i>
+            <span class="texto1" style="font-weight: bold; font-size: 16px;">
+                <a (click)="mostrarPerfil(cita.idCliente)" style="cursor: pointer; text-decoration: underline; color: blue;">
+                {{cita.paciente}}
+                </a>
+            </span>
+            <br>
+
+            <i *ngIf="cita.seudonimoPaciente != ''" class="fas fa-circle text-c-green f-10"></i><span *ngIf="cita.seudonimoPaciente != ''" class="texto1" style="background-color: yellow; font-weight: bold; font-size: 16px;">SEUDONIMO: {{ cita.seudonimoPaciente }}</span><br>
+            <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">Telefonos: {{ cita.numerosCelulares }}</span>
+        </div>
+
+        <div class="form-group div-col col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4">
+            <h6 class="titulo">ZONAS</h6>
+            <div *ngFor="let zona of cita.zonas">
+                <i class="fas fa-circle text-c-green f-10"></i><span class="texto1" [innerHtml]="zona"></span>
+            </div>
+        </div>
+
+        <div class="form-group div-col col-12 col-sm-12 col-md-12 col-lg-12 col-xl-5">
+
+            <h6 class="titulo">AVISO</h6>
+            <div *ngIf="cita.citaAvisos; else sinavisos">
+                <div *ngFor="let aviso of cita.citaAvisos">
+                    <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ aviso.aviso }}</span><span class="fecha"> {{ aviso.fechaRegistra | date: 'dd-MM-yyyy' }}</span>
+                </div>
+            </div>
+            <ng-template #sinavisos><i class="fas fa-circle text-c-green f-10"></i><span class="texto1">No hay avisos para mostrar.</span></ng-template>
+
+            <h6 class="titulo">DETALLE</h6>
+            <div *ngIf="cita.citaDetalles; else sindetalles">
+                <div *ngFor="let detalle of cita.citaDetalles">
+                    <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">{{ detalle.detalle }}</span><span class="fecha"> {{ detalle.fechaRegistra | date: 'dd-MM-yyyy' }}</span><br>
+                </div>
+            </div>
+            <ng-template #sindetalles>
+                <i class="fas fa-circle text-c-green f-10"></i><span class="texto1">No hay detalles para mostrar.</span></ng-template>
+
+        </div>
+
+        <div class="col-12 border-top text-center text-uppercase small text-white" [style]="'background-color:'+cita.servicioColor">{{ cita.servicio }}</div>
+    </div>
+</app-card>

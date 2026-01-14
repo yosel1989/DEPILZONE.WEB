@@ -1,0 +1,228 @@
+.sin-border {
+    border: 0;
+    background-color: white;
+}
+
+.sin-border2 {
+    border: 0;
+    background-color: white;
+    text-align: right;
+    font-size: 12px;
+}
+.border-inferior {
+    border: 0;
+    border-bottom: 1px solid #3993fa;
+    margin-bottom: 5px;
+}
+.i-custom {
+    background-color: white;
+    color: green;
+    font-size: 16px;
+}
+
+
+.table-striped > tbody > tr:nth-child(2n+1) > td, .table-striped > tbody > tr:nth-child(2n+1) > th {
+    background-color: #f9f9f9;
+ }
+
+.table td{
+  vertical-align: middle;
+  line-height: 1.5;
+  padding: 0.75rem;
+  &.nowrap-normal{
+    white-space: normal;
+  }
+}
+
+ul.task-list{
+  -webkit-transition:  .2s ease;
+  -moz-transition:  .2s ease;
+  -ms-transition:  .2s ease;
+  -o-transition:  .2s ease;
+  transition:  .2s ease;
+  &:hover{
+    background: rgba(0,0,0,0.02);
+  }
+}
+
+::ng-deep .card-success{
+  .card-header{
+    -webkit-box-shadow: inset 0 10px 0px 0px #25d366;
+    -moz-box-shadow: inset 0 10px 0px 0px #25d366;
+    box-shadow: inset 0 10px 0px 0px #25d366;
+    border-radius: 10px 10px 0 0;
+    h5{
+      &::after{
+        background-color: #25d366;
+      }
+    }
+  }
+}
+
+
+::ng-deep .card-alert{
+  .card-header{
+    -webkit-box-shadow: inset 0 10px 0px 0px #04a9f5;
+    -moz-box-shadow: inset 0 10px 0px 0px #04a9f5;
+    box-shadow: inset 0 10px 0px 0px #04a9f5;
+    border-radius: 10px 10px 0 0;
+    h5{
+      &::after{
+        background-color: #04a9f5;
+      }
+    }
+  }
+}
+
+
+.table-sm th, .table-sm td {
+  padding: 0.3rem !important;
+}
+
+
+/* modal animation */
+.modal-content{
+  animation-name: example;
+  animation-duration: 0.3s;
+}
+
+@keyframes example {
+  0%   {transform: scale(0.5)}
+  75%  {transform: scale(1.1)}
+  100% {transform: scale(1)}
+}
+
+app-card .card{
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 576px){
+  ::ng-deep .mat-paginator-container{
+    .mat-paginator-range-actions{
+      .mat-paginator-range-label{
+        width: 100%;
+      }
+      width: 100%;
+    }
+    .mat-paginator-page-size{
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+
+::ng-deep td.details-control{
+  //background: url('../resources/details_open.png') no-repeat center center;
+  background-color: #25d366;
+  cursor: pointer;
+  position: relative;
+  min-width: 15px !important;
+  &:before{
+    display: block;
+    content: "+";
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    font-size: 15px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+  }
+}
+tr.shown td.details-control{
+  //background: url('../resources/details_close.png') no-repeat center center;
+}
+
+
+::ng-deep table .mailSended{
+  font-size: 24px;
+  line-height: 1;
+  &.not{
+    color: #ddd;
+  }
+  &.ok{
+    color: #49bb45;
+  }
+}
+
+
+::ng-deep table.dataTable.dtr-inline.collapsed.compact > tbody > tr > td.dtr-control:before{
+  display: inline-block;
+  font: normal normal normal 24px/1 "Material Design Icons";
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  content: "\F0419";
+  font-size: 24px;
+  line-height: 1;
+  color: #1dcbdf;
+  top: 2px;
+  height: 24px;
+  width: 24px;
+  border: none;
+  box-shadow: none;
+  box-sizing: inherit;
+  margin-top: inherit;
+  background-color: white;
+  border-radius: 100%;
+  position: absolute;
+  left: 5px;
+}
+::ng-deep table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td.dtr-control:before{
+  content: "\F0377" !important;
+  color: #a18bd4 !important;
+}
+
+::ng-deep .card-perfil{
+  .card-block{
+    padding-bottom: 0 !important;
+  }
+  .perfil-secciones{
+    border-bottom-style: solid;
+    border-bottom-width: 2px;
+    border-color: transparent !important;
+    align-items: stretch;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    font-weight: 600;
+    display: flex;
+    //flex-wrap: wrap;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+    li{
+      margin-bottom: -2px;
+      display: flex;
+      align-items: stretch;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      a{
+        display: flex;
+        align-items: center;
+        border: 0;
+        color: #A1A5B7;
+        border-bottom: 2px solid transparent;
+        padding: 0.5rem 0;
+        margin: 0 1rem;
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        white-space: nowrap;
+        &:hover,
+        &.active{
+          background-color: transparent;
+          border-bottom: 2px solid #009EF7;
+          transition: color 0.2s ease;
+        }
+        &.active{
+          color: #009EF7;
+        }
+      }
+    }
+  }
+}

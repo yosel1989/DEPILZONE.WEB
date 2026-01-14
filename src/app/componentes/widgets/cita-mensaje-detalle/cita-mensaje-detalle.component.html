@@ -1,0 +1,39 @@
+<div class="d-flex flex-column">
+  <div class="p-2">
+    <div #scroll [class]="'historial cita-avisos min-h-'+MaxHeight+'px max-h-'+MaxHeight+'px overflow-auto p-2'">
+
+      <ng-container [ngSwitch]="getLoading">
+        <div *ngSwitchCase="false">
+          <div *ngFor="let h of collection; let i = index" class="d-flex mb-3">
+            <div>
+              <span class="d-flex w-37px h-37px rounded-circle bg-indigo mr-1" placement="right" [ngbTooltip]="h.usuarioRegistro"><span class="text-white f-w-500 m-auto">{{utilService.shortName(h.usuarioRegistro)}}</span></span>
+            </div>
+            <div class="d-flex flex-column">
+              <div>
+                <span class="bg-light-indigo text-indigo p-2 rounded d-inline-flex">{{h.texto}}</span>
+              </div>
+              <span class="small fs-9px text-secondary mt-1">{{ h.fechaRegistro | date: 'dd-MM-yyyy hh:mm a' }}
+                <button *ngIf="h.borrar" matRipple class="btn btn-sm sbtn btn-light-danger btn-hover-danger btn-sm p-1 fs-10px" (click)="remove(i)" title="Eliminar">
+                  <fontawesome-svg icon="trash-can" [height]="10" [width]="10" type="regular" ></fontawesome-svg>
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+        <app-history *ngSwitchCase="true"></app-history>
+      </ng-container>
+
+    </div>
+  </div>
+
+  <div class="chat-group">
+    <div class="bg-light p-2" [ngClass]="{'bg-color-light-danger': getSubmitted && hasValue}">
+      <form class="d-flex w-100" [formGroup]="frmGroup" (ngSubmit)="add()">
+        <input class="form-control form-control-sm form-control-solid bg-white f-w-light" formControlName="mensaje" placeholder="Escribe un mensaje aquí" type="text">
+        <button type="submit" class="btn btn-sm sbtn bgmutd text-secondary" [class.text-danger]="getSubmitted && hasValue">
+          <fontawesome-svg icon="paper-plane-top" type="solid" width="24" height="24"></fontawesome-svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

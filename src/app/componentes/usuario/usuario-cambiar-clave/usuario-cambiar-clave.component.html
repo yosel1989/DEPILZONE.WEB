@@ -1,0 +1,64 @@
+<!-- SPINNER -->
+<ngx-spinner [template]="rutaImageSpinner">
+    <p style="color: white"> Cargando... </p>
+</ngx-spinner>
+
+<!-- FILTRO -->
+<div class="col-sm-12">
+    <app-card cardTitle="CAMBIAR CLAVE" [options]="false" [hidBlock]="false">
+
+        <form [formGroup]="frmCambiarClave">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend"><span class="input-group-text">Clave actual</span></div>
+                        <input type="password" class="form-control" formControlName="claveActual"  [ngClass]="{ 'is-invalid': submitted && f.claveActual.errors }" maxlength="20">
+                        <div *ngIf="submitted && f.claveActual.errors" class="invalid-feedback">
+                            <div *ngIf="f.claveActual.errors.required">Ingrese la clave actual</div>
+                            <div *ngIf="f.claveActual.errors.minlength">Clave mínimo 6 caracteres</div>
+                        </div>   
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend"><span class="input-group-text">Nueva clave</span></div>
+                        <input type="password" class="form-control" formControlName="claveNueva" [ngClass]="{ 'is-invalid': submitted && f.claveNueva.errors }" maxlength="20">
+                        <div *ngIf="submitted && f.claveNueva.errors" class="invalid-feedback">
+                            <div *ngIf="f.claveNueva.errors.required">Ingrese la nueva clave</div>
+                            <div *ngIf="f.claveNueva.errors.minlength">Clave mínimo 6 caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend"><span class="input-group-text">Confirmar clave</span></div>
+                        <input type="password" class="form-control" formControlName="confirmarClave" [ngClass]="{ 'is-invalid': submitted && f.confirmarClave.errors }" maxlength="20">
+                        <div *ngIf="submitted && f.confirmarClave.errors" class="invalid-feedback">
+                            <div *ngIf="f.confirmarClave.errors.required">Confirme la clave nueva</div>
+                            <div *ngIf="f.confirmarClave.errors.mustMatch">Las claves no coinciden</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </app-card>
+</div>
+
+<!-- BOTONERA ESCRITORIO -->
+<ul class="botonera-escritorio">
+    <li>
+        <button type="button" class="btn btn-primary btn-icon" [placement]="'bottom'" ngbTooltip="Grabar" (click)="btnCambiarClave()"
+            id="btnGrabar1"><i class="fa fa-save"></i></button>
+    </li>
+</ul>
+<!-- BOTONERA MOVIL -->
+<a class="botonera-movil"><i class="fa fa-cog"></i></a>
+<ul class="ul-botonera-movil">
+    <li id="btnGrabar2" (click)="btnCambiarClave()"><a><i class="fa fa-save"></i></a></li>
+</ul>

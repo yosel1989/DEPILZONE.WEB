@@ -1,0 +1,629 @@
+<!-- SPINNER -->
+<ngx-spinner
+    [template]="rutaImageSpinner">
+    <p style="color: white" > Cargando... </p>
+</ngx-spinner>
+
+<!-- BOTONERA ESCRITORIO -->
+<ul class="botonera-escritorio">
+    <li>
+        <button id="btnActualizar1"  type="button" class="btn btn-primary btn-icon" [placement]="'bottom'" ngbTooltip="Actualizar"  (click)= "actualizarLista()" [disabled]="loadingPerfil">      <i class="mdi mdi-sync"></i>     </button>
+        <button type="button" class="btn btn-primary btn-icon" [placement]="'bottom'" ngbTooltip="Emitir Documento"  (click)= "generarDocumento(modalDocumentoDatos)" [disabled]="loadingPerfil"><i class="mdi mdi-file-document-outline"></i></button>
+        <button type="button" class="btn btn-primary btn-icon" [placement]="'bottom'" ngbTooltip="Emitir Resumen Contrato"  (click)= "generarContrato(modGenerarContrato)" [disabled]="loadingPerfil"><i class="mdi mdi-file-certificate-outline"></i></button>
+        <!--<button type="button" class="btn btn-primary btn-icon" [placement]="'bottom'" ngbTooltip="Generar Historia Clinica"  (click)= "generarHistoriaClinica(modGenerarHistoriaClinica)" [disabled]="loadingPerfil"><i class="mdi mdi-folder-plus-outline"></i></button>-->
+    </li>
+</ul>
+
+
+<ng-template #modalDocumentoDatos let-modal let-close="close">
+  <app-documento-datos
+    (eventoDocumentoListar)="componentChildren?.reload();"
+    [modal]="modalDocumentoDatosRef"
+    [cliente]="cliente">
+  </app-documento-datos>
+</ng-template>
+
+
+<ng-template #modalFormularioEncuesta let-modal let-close="close">
+  <app-cliente-encuesta
+    [modal]="modalFormularioEncuestaRef"
+    [idCliente]="cliente.id">
+  </app-cliente-encuesta>
+</ng-template>
+
+<ng-template #modalFormularioEncuestaLink let-modal let-close="close">
+  <app-cliente-encuesta-link
+    [modal]="modalFormularioEncuestaLinkRef"
+    [formularios]="formulariosLink"
+    [cliente]="cliente">
+  </app-cliente-encuesta-link>
+</ng-template>
+
+
+<ng-template #modEvolucionTratamiento let-modal let-close="close">
+  <app-evolucion-tratamiento-datos-modal
+    [idCita]="evolucionTratamientoSelected?.idCita"
+    [modal]="modalEvolucionTratamientoRef"
+    [cita]="cita"
+    [evolucionTratamiento]="evolucionTratamientoSelected"
+    [collectionCitaDetalle]="collectionCitaDetalle"
+    [edit]="true">
+  </app-evolucion-tratamiento-datos-modal>
+</ng-template>
+
+<ng-template #modGenerarContrato let-modal let-close="close">
+  <app-cliente-contrato
+    [modal]="modalGenerarContratoRef"
+    [cliente]="cliente">
+  </app-cliente-contrato>
+</ng-template>
+
+<ng-template #modGenerarHistoriaClinica let-modal let-close="close">
+  <app-cliente-historia-clinica
+    [modal]="modalGenerarHistoriaClinicaRef"
+    [cliente]="cliente">
+  </app-cliente-historia-clinica>
+</ng-template>
+
+
+<div class="form-row">
+
+    <div class="col-12 text-center mb-3">
+        <app-card [options]="false" [hidHeader]="true" class="h-100 card-perfil">
+          <div class="row px-2 pt-3">
+            <div class="col-12 col-lg-6">
+              <div class="row mb-3">
+                <div class="col-12 col-lg-4">
+                  <img class="rounded d-block mx-auto" [src]="datosCliente.foto" width="100%" height="auto" style="max-width: 140px">
+                </div>
+                <div class="col-12 col-lg-8">
+                  <h5 class="text-center text-lg-left font-weight-bold">{{ datosCliente.nombres + ' ' + datosCliente.apellidos }}</h5>
+                  <h6 *ngIf="datosCliente.seudonimo !== ''" class="text-dark font-weight-bold text-left">( {{ datosCliente.seudonimo }} )</h6>
+                  <p class="text-center text-lg-left small">Registrado: {{ datosCliente.fechaRegistra | date : 'dd-MM-yyyy HH:mm:ss' }} - {{ datosCliente.usuarioRegistra }}</p>
+                  <div class="text-center text-lg-left">
+                  <span class="bg-primary-light rounded-pill text-dark font-weight-bold px-2 py-1"><i class="mdi text-primary mr-1" [class.mdi-gender-male]="datosCliente.genero === 'MASCULINO'"
+                                                                                                      [class.mdi-gender-female]="datosCliente.genero === 'FEMENINO'"
+                                                                                                      [class.mdi-gender-transgender]="datosCliente.genero === 'TRANSGENERO'"></i>{{ datosCliente.genero }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row" style="white-space: normal">
+                <div class="col-md-3 col-3">
+                  <div class="border rounded p-2 mb-2">
+                    <span class="text-muted">INCIDENCIAS</span><h5 class="mb-0">{{ datosCliente.incidencias }}</h5>
+                  </div>
+                </div>
+                <div class="col-md-3 col-3">
+                  <div class="border rounded p-2 mb-2">
+                    <span class="text-muted">CITAS</span><h5 class="mb-0">{{ datosCliente.numCitas }}</h5>
+                  </div>
+                </div>
+                <div class="col-md-3 col-3">
+                  <div class="border rounded p-2 mb-2">
+                    <span class="text-muted">ZONAS</span><h5 class="mb-0">{{ datosCliente.numZonas }}</h5>
+                  </div>
+                </div>
+                <div class="col-md-3 col-3">
+                  <div class="border rounded p-2 mb-2">
+                    <span class="text-muted">EDAD</span><h5 class="mb-0">{{ datosCliente.edad }}</h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-12 col-md-3 mb-2">
+                  <div ngbDropdown >
+                    <a class="btn btn-warning btn-block h-100 m-0 shadow-1 btn-success dropdown-toggle" data-toggle="dropdown" ngbDropdownToggle>
+                      <i class="mdi mdi-alert-circle-outline"></i>
+                      <span>Incidencia</span>
+                    </a>
+                    <div ngbDropdownMenu  class="dropdown-menu" x-placement="bottom-start">
+                      <a ngbDropdownItem class="dropdown-item" (click)="verIncidencias()">Ver registro</a>
+                      <a ngbDropdownItem class="dropdown-item" (click)="incidenciaNueva()">Nuevo Registro</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-3 mb-2">
+                  <div ngbDropdown >
+                    <a class="btn btn-primary btn-block h-100 m-0 shadow-1 btn-success dropdown-toggle" data-toggle="dropdown" ngbDropdownToggle>
+                      <i class="mdi mdi-whatsapp"></i>
+                      <span>Whatsapp</span>
+                    </a>
+                    <div ngbDropdownMenu  class="dropdown-menu" x-placement="bottom-start">
+                      <a ngbDropdownItem class="dropdown-item" (click)="openWhatsapp()">Abrir Chat</a>
+                      <a ngbDropdownItem class="dropdown-item" (click)="mostrarModalFormularioLink(modalFormularioEncuestaLink)">Enviar Encuesta</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-3 mb-2">
+                  <a class="btn btn-primary btn-block h-100 m-0 shadow-1" (click)="citaNueva()">
+                    <i class="mdi mdi-calendar"></i>
+                    <span>Cita</span>
+                  </a>
+                </div>
+                <div class="col-12 col-md-3 mb-2">
+                  <a class="btn btn-secondary btn-block h-100 m-0 shadow-1" (click)="mostrarModalFormulario(modalFormularioEncuesta)">
+                    <i class="mdi mdi-file-document-edit-outline"></i>
+                    <span>Encuesta</span>
+                  </a>
+                </div>
+              </div>
+
+              <!--<div class="designer m-t-20">
+                  <a class="btn btn-success fab fa-whatsapp pr-1 shadow-2 text-uppercase btn-block"
+                      style="background-color: #25d366" (click)="openWhatsapp()"> Whatsapp</a>
+              </div>
+              <div class="designer m-t-20">
+                  <a class="btn btn-primary far fa-calendar pr-1 shadow-2 text-uppercase btn-block" (click)="citaNueva()"> GENERAR CITA</a>
+              </div>-->
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="item-icon py-2">
+                  <i class="mdi mdi-barcode"></i>
+                  <div>
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Código</p>
+                    <p class="text-left">{{ datosCliente.idTexto }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2">
+                  <i class="mdi mdi-card-account-details-outline"></i>
+                  <div>
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Documento Identidad</p>
+                    <p class="text-left">{{ cliente.documentoIdentidad?.documento }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2 border-top border-light">
+                  <i class="mdi mdi-map-marker-outline"></i>
+                  <div>
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Distrito</p>
+                    <p class="text-left">{{ datosCliente.distrito }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2 border-top border-light">
+                  <i class="mdi mdi-map-marker-outline"></i>
+                  <div class="align-self-center">
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Dirección</p>
+                    <p class="text-left">{{ datosCliente.direccion }}</p>
+                  </div>
+                </div>
+
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+
+                <div class="item-icon py-2">
+                  <i class="mdi mdi-phone-outline"></i>
+                  <div>
+                    <p class="text-left text-muted font-weight-bold lead font-weight-bold">Teléfono</p>
+                    <p class="text-left">{{ datosCliente.celular1 }} {{ datosCliente.celular2 !== '' ? (' - ' + datosCliente.celular2) : '' }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2 border-top border-light">
+                  <i class="mdi mdi-email-outline"></i>
+                  <div>
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Correo electrónico</p>
+                    <p class="text-left">{{ datosCliente.correo }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2 border-top border-light">
+                  <i class="mdi mdi-clipboard-account-outline"></i>
+                  <div>
+                    <p class="text-muted font-weight-bold lead font-weight-bold text-left">Historia clínica</p>
+                    <p class="text-left">{{ datosCliente.idHistoriaClinica }}</p>
+                  </div>
+                </div>
+                <div class="item-icon py-2 border-top border-light">
+                  <i class="mdi mdi-calendar-account"></i>
+                  <div>
+                    <p class="text-left text-muted font-weight-bold lead font-weight-bold">Fecha de nacimiento</p>
+                    <p class="text-left">{{ datosCliente.fechaNacimiento | date : 'dd-MM-yyyy' }}</p>
+                  </div>
+                </div>
+
+            </div>
+          </div>
+          <div class="">
+            <div class="d-flex overflow-auto">
+              <ul class="perfil-secciones">
+                <li><a routerLink="Laser" class="popins fs-15px" routerLinkActive="active">Depilación Laser</a></li>
+                <li><a routerLink="Aclaramiento" class="popins fs-15px" routerLinkActive="active">Aclaramiento</a></li>
+                <li><a routerLink="Corporal360" class="popins fs-15px" routerLinkActive="active">Corporal 360</a></li>
+                <li><a routerLink="General" class="popins fs-15px" routerLinkActive="active">Datos Generales</a></li>
+                <li><a routerLink="Ajustes" class="popins fs-15px" routerLinkActive="active">Ajustes</a></li>
+              </ul>
+            </div>
+          </div>
+        </app-card>
+    </div>
+
+   <!-- <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 mb-3">
+        <app-card [options]="false" cardTitle="DATOS PERSONALES">
+
+            <div class="form-row">
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fa fa-barcode i-custom" [placement]="'top'" ngbTooltip="Código" ></i>
+                        <label class="form-control sin-border2">{{ datosCliente.idTexto }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-id-card i-custom" [placement]="'top'" ngbTooltip="Nombres"></i>
+                        <label class="form-control sin-border2">{{ datosCliente.nombres }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-id-card i-custom" [placement]="'top'" ngbTooltip="Apellidos"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.apellidos }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-signature i-custom" [placement]="'top'" ngbTooltip="Seudonimo"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.seudonimo }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-birthday-cake i-custom" [placement]="'top'" ngbTooltip="Fecha de nacimiento"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.fechaNacimiento | date : 'dd-MM-yyyy' }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-id-card i-custom" [placement]="'top'" ngbTooltip="Documento identidad"></i>
+                        <label type="text" class="form-control sin-border2">{{ cliente.documentoIdentidad?.documento }}</label>
+                    </div>
+                </div>
+
+            </div>
+
+        </app-card>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 mb-3">
+        <app-card [options]="false" cardTitle="DATOS DE CONTACTO" >
+                <div class="form-row">
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fa fa-mobile i-custom" [placement]="'top'" ngbTooltip="Celular 1"> 1</i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.celular1 }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fa fa-mobile i-custom" [placement]="'top'" ngbTooltip="Celular 2"> 2</i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.celular2 }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fa fa-envelope i-custom" [placement]="'top'" ngbTooltip="Correo electrónico"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.correo }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fa fa-heartbeat i-custom" [placement]="'top'" ngbTooltip="Historia clínica"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.idHistoriaClinica }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-map-marker-alt i-custom" [placement]="'top'" ngbTooltip="Dirección"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.direccion }}</label>
+                    </div>
+                </div>
+
+                <div class="form-group col-12">
+                    <div class="input-group input-group-sm border-inferior">
+                        <i class="fas fa-home i-custom" [placement]="'top'" ngbTooltip="Distrito"></i>
+                        <label type="text" class="form-control sin-border2">{{ datosCliente.distrito }}</label>
+                    </div>
+                </div>
+
+            </div>
+
+        </app-card>
+    </div>-->
+
+<!--    &lt;!&ndash; Citas Pendientes &ndash;&gt;-->
+<!--    <div class="col-12 mb-3">-->
+<!--        <app-card class="card-alert" cardTitle="RESUMEN DE CITAS: PENDIENTES" >-->
+
+<!--          <table id="dtCitasPendientes" datatable [dtOptions]="dtOptionsTableCitasPendientes" class="table table-sm table-hover display compact"></table>-->
+
+<!--        </app-card>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Citas Realizadas &ndash;&gt;-->
+<!--    <div class="col-12 mb-3">-->
+<!--        <app-card class="card-success" cardTitle="RESUMEN DE CITAS: REALIZADAS" >-->
+
+<!--          <table id="dtCitasRealizadas" datatable [dtOptions]="dtOptionsTableCitasRealizadas" class="table table-sm table-hover display compact"></table>-->
+
+<!--        </app-card>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; zonas corporales atendidas &ndash;&gt;-->
+<!--    <div class="col-12 mb-3">-->
+<!--        <app-card cardTitle="ZONAS CORPORALES ATENDIDAS" >-->
+<!--          <div *ngIf="!loadingZonasAtendidas">-->
+<!--            <span *ngFor="let zona of zonasCorporalesHistorico" class="bg-primary text-white small p-2 d-inline-block mb-1 mr-1 rounded-pill">{{ zona.zonaCorporal }} ({{ zona.numCitasPorZona }})</span>-->
+<!--          </div>-->
+<!--          <div *ngIf="loadingZonasAtendidas">-->
+<!--            <div class="sk pill mb-1 mr-1"></div>-->
+<!--            <div class="sk pill mb-1 mr-1"></div>-->
+<!--            <div class="sk pill mb-1 mr-1"></div>-->
+<!--            <div class="sk pill mb-1 mr-1"></div>-->
+<!--          </div>-->
+<!--        </app-card>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Historial de seguimiento de cita &ndash;&gt;-->
+<!--    <div class="col-12 col-lg-6  mb-3">-->
+<!--      <div class="row">-->
+
+<!--        <div class="col-12 mb-3">-->
+<!--          <app-historia-clinica #historiaClinica [IdCliente]="IdCLiente" (onShowOptions)="mostrarHistoriaClinicaOpciones(modalOpcionesHistoria,$event)"></app-historia-clinica>-->
+<!--        </div>-->
+
+<!--        <div class="col-12 mb-3">-->
+<!--          <app-contratos #resumenContratos [IdCliente]="IdCLiente" (onShowOptions)="mostrarContratoOpciones(modalOpcionesContratos,$event)"></app-contratos>-->
+<!--        </div>-->
+
+<!--        <div class="col-12">-->
+<!--          <app-evolucion-tratamiento #evTratamiento [IdCliente]="IdCLiente" (onShowOptions)="mostrarEvolucionTratamientOpciones(modalOpcionesEvolucionTratamiento,$event)"></app-evolucion-tratamiento>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Documentos &ndash;&gt;-->
+<!--    <div class="col-12 col-lg-6 mb-3">-->
+<!--      <div class="mb-3">-->
+<!--        <app-documentos-cliente #documentosEmitidos [IdCliente]="IdCLiente" (onShowOptions)="visualizarOpciones(modalOpcionesDocumento,$event)" class="mb-3"></app-documentos-cliente>-->
+<!--      </div>-->
+
+<!--      <app-documentos-cliente #documentosEmitidosAnulados [Status]="0" [IdCliente]="IdCLiente" (onShowOptions)="visualizarOpciones(modalOpcionesDocumento,$event)"></app-documentos-cliente>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Historial &ndash;&gt;-->
+<!--    <div class="col-12 col-lg-6  mb-3">-->
+<!--      <app-card cardTitle="HISTORIAL DE SEGUIMIENTO DE CITA" options="true" collapse="true" [collapseInit]="true">-->
+
+<!--        <div *ngIf="!loadingHistorialSeguimiento">-->
+<!--          <ul class="task-list" *ngFor="let historial of historiales">-->
+<!--            <li>-->
+<!--              <i class="task-icon" style="background-color: green !important;"></i>-->
+<!--              <h6 class="mb-0">Cita : {{ historial.idCitaText }} <span class="float-right text-muted" style="font-size: 12px;">{{ historial.fechaSeguimientoTexto }}</span></h6>-->
+<!--              <p class="mb-0">{{ historial.descripcion }}: <span [innerHTML]="historial.detalle"></span></p>-->
+<!--            </li>-->
+<!--          </ul>-->
+<!--        </div>-->
+
+<!--        <div *ngIf="loadingHistorialSeguimiento">-->
+<!--          <div class="sk list-item mb-1"></div>-->
+<!--          <div class="sk list-item mb-1"></div>-->
+<!--          <div class="sk list-item mb-1"></div>-->
+<!--          <div class="sk list-item"></div>-->
+<!--        </div>-->
+<!--      </app-card>-->
+<!--    </div>-->
+
+</div>
+
+
+
+<router-outlet (activate)="onChildLoaded($event)"></router-outlet>
+
+
+
+
+<!-- MOSTRAR OPCIONES CITA -->
+<app-ui-modal #modalOpcionesCita2 dialogClass="modal-dialog-centered" hideFooter="true">
+    <div class="app-modal-header">
+      <h5 class="modal-title">Opciones de cita</h5>
+      <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modalOpcionesCita2.hide()"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="app-modal-body">
+        <div class="form-row">
+          <div [class.col-4]="citaSelected?.estado.nombre !== 'Atendida'"[class.col-12]="citaSelected?.estado.nombre === 'Atendida'">
+            <button id="btnCitaVisualizar" type="button" class="btn btn-outline-primary w-100 m-0" [placement]="'bottom'" ngbTooltip="Ver"           (click)= "citaVisualizar(); modalOpcionesCita2.hide()">    <i class="fa fa-search"></i>Ver</button>
+          </div>
+          <div *ngIf="citaSelected?.estado.nombre !== 'Atendida'" class="col-4">
+            <button id="btnCitaAtender" type="button" class="btn btn-outline-primary w-100 m-0" [placement]="'bottom'" ngbTooltip="Atender"       (click)= "citaAtender(); modalOpcionesCita2.hide()">       <i class="far fa-hand-point-up"></i>Atender</button>
+          </div>
+          <div *ngIf="citaSelected?.estado.nombre !== 'Atendida'" class="col-4">
+            <button id="btnCitaEditar" type="button" class="btn btn-outline-primary w-100 m-0" [placement]="'bottom'" ngbTooltip="Editar"   (click)= "citaEditar(); modalOpcionesCita2.hide()">   <i class="mdi mdi-square-edit-outline"></i>Editar</button>
+          </div>
+        </div>
+    </div>
+</app-ui-modal>
+
+<!-- MOSTRAR OPCIONES EVOLUCION DE TRATAMIENTO-->
+<app-ui-modal #modaOpcionesEvolucion dialogClass="modal-dialog-centered" hideFooter="true">
+  <div class="app-modal-header">
+    <h5 class="modal-title">Opciones de evolución de tratamiento</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modaOpcionesEvolucion.hide()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="app-modal-body">
+    <div class="form-row">
+      <div class="col-4">
+        <button  type="button" class="btn btn-outline-warning w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Editar" (click)="editarEvolucionTratamiento(modEvolucionTratamiento); modaOpcionesEvolucion.hide()"><i class="mdi mdi-square-edit-outline"></i>Editar</button>
+      </div>
+      <div class="col-4">
+        <button type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Exportar pdf" (click)="importarEvolucionTratamientoPdf(); modaOpcionesEvolucion.hide()"><i class="mdi mdi-file-excel-outline"></i>Exportar</button>
+      </div>
+      <div class="col-4">
+        <button  type="button" class="btn btn-outline-primary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Ver pdf" (click)="importarEvolucionTratamientoPdf(true); modaOpcionesEvolucion.hide()"><i class="mdi mdi-eye-outline"></i>Ver</button>
+      </div>
+    </div>
+  </div>
+</app-ui-modal>
+
+
+<!-- MOSTRAR OPCIONES HISTORIA CLINICA-->
+<app-ui-modal #modalOpcionesHistoria dialogClass="modal-dialog-centered" hideFooter="true">
+  <div class="app-modal-header">
+    <h5 class="modal-title">Opciones de historia clínica</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modalOpcionesHistoria.hide()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="app-modal-body">
+    <div class="form-row">
+      <!--<div *ngIf="historiaSelected?.idEstado" class="col-6">
+        <button  type="button" class="btn btn-outline-danger w-100 m-0 d-inline-flex justify-content-center"  (click)="anularHistoria(); modalOpcionesHistoria.hide()"><i class="mdi mdi-cancel"></i>Anular</button>
+      </div>-->
+      <!--<div [class.col-1]="historiaSelected?.idEstado" [class.col-2]="!historiaSelected?.idEstado">-->
+      <div class="col-6">
+        <button type="button" class="btn btn-outline-primary w-100 m-0 d-inline-flex justify-content-center"  (click)="verHistoriaClinica(); modalOpcionesHistoria.hide()"><i class="mdi mdi-eye-outline"></i>Ver</button>
+      </div>
+      <div class="col-6">
+        <button type="button" class="btn btn-outline-warning w-100 m-0 d-inline-flex justify-content-center"  (click)="editarFichaClinica(); modalOpcionesHistoria.hide()"><i class="mdi mdi-pencil"></i>Editar</button>
+      </div>
+      <!--<div *ngIf="historiaSelected?.idEstado === 1" [class]="historiaSelected?.idEstado === 1 ? 'col-4' : 'col-6' " >
+        <button  type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Enviar Documento" (click)="enviarDocumentoCorreo(); modal.close()"><i class="mdi mdi-email-send-outline"></i>Enviar</button>
+      </div>-->
+      <!--<div [class.col-4]="contratoSelected?.idEstado" [class.col-6]="!contratoSelected?.idEstado">
+        <button  type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center"  (click)="enviarContratoCorreo(); modalOpcionesContratos.hide()"><i class="mdi mdi-email-send-outline"></i>Enviar</button>
+      </div>-->
+    </div>
+  </div>
+</app-ui-modal>
+
+
+
+<!-- MOSTRAR OPCIONES contratos -->
+<app-ui-modal #modalOpcionesContratos dialogClass="modal-dialog-centered" hideFooter="true">
+  <div class="app-modal-header">
+    <h5 class="modal-title">Opciones resumen de contrato</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modalOpcionesContratos.hide()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="app-modal-body">
+    <div class="form-row">
+      <div *ngIf="contratoSelected?.idEstado" class="col-4">
+        <button  type="button" class="btn btn-outline-danger w-100 m-0 d-inline-flex justify-content-center"  (click)="anularContrato(); modalOpcionesContratos.hide()"><i class="mdi mdi-cancel"></i>Anular</button>
+      </div>
+      <div [class.col-4]="contratoSelected?.idEstado" [class.col-6]="!contratoSelected?.idEstado">
+        <button type="button" class="btn btn-outline-primary w-100 m-0 d-inline-flex justify-content-center"  (click)="verContrato(); modalOpcionesContratos.hide()"><i class="mdi mdi-eye-outline"></i>Ver</button>
+      </div>
+      <div [class.col-4]="contratoSelected?.idEstado" [class.col-6]="!contratoSelected?.idEstado">
+        <button  type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center"  (click)="enviarContrato(); modalOpcionesContratos.hide()"><i class="mdi mdi-email-send-outline"></i>Enviar</button>
+      </div>
+    </div>
+  </div>
+</app-ui-modal>
+
+
+
+
+<!-- MOSTRAR OPCIONES DOCUMENTO -->
+<ng-template #modalOpcionesDocumento let-modal let-close="close" let-d="dismiss" class="fadeIn">
+  <div class="modal-header">
+    <h5 class="modal-title">Opciones de documento</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modal.close()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="modal-body">
+    <div class="form-row">
+      <div class="col-12 col-lg-4 mb-3 mb-lg-0" >
+        <button type="button" class="btn btn-outline-primary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Ver Documento" (click)="visualizarDocumento(modalVerDocumento); modal.close()"><i class="mdi mdi-eye-outline"></i>Ver</button>
+      </div>
+      <div *ngIf="documentoSelected?.idEstado === 1" class="col-12 col-lg-4 mb-3 mb-lg-0" >
+        <button  type="button" class="btn btn-outline-danger w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Anular Documento" (click)="anularDocumento(modalDocumentoAnular); modal.close()"><i class="mdi mdi-cancel"></i>Anular</button>
+      </div>
+      <div *ngIf="documentoSelected?.idEstado === 0" class="col-12 col-lg-4 mb-3 mb-lg-0" >
+        <button  type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Restaurar Documento" (click)="restaurarDocumento(); modal.close()"><i class="mdi mdi-restore"></i>Restaurar</button>
+      </div>
+      <div class="col-12 col-lg-4" >
+        <button  type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Enviar Documento" (click)="enviarDocumentoCorreo(); modal.close()"><i class="mdi mdi-email-send-outline"></i>Enviar</button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- VER DOCUMENTO -->
+<app-ui-modal #modalVerDocumento dialogClass="modal-dialog-centered" hideFooter="true">
+  <div class="app-modal-header">
+    <h5 class="modal-title">Documento : {{ 'D' + documentoSelected?.id.toString().padStart(8,'0')  }}</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modalVerDocumento.hide()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="app-modal-body">
+    <iframe #viewPdf class="w-100" style="height: 500px" src="" allowfullscreen> </iframe>
+  </div>
+</app-ui-modal>
+
+<!-- ANULAR DOCUMENTO -->
+<ng-template #modalDocumentoAnular let-modal let-close="close">
+  <app-documento-anulacion
+    (eventoDocumentoListar)="null"
+    [modal]="modalDocumentoAnularRef"
+    [documento]="documentoSelected">
+  </app-documento-anulacion>
+</ng-template>
+
+<!-- Menu Movil -->
+<div class="float-menu">
+  <button mat-fab color="primary" class="bg-primary" (click)="verOpciones()">
+    <mat-icon>settings</mat-icon>
+  </button>
+</div>
+
+<ng-template let-bottomSheetRef="bottomSheetRef" #menuMovil>
+  <div class="_content" >
+    <div class="_header">
+      <div class="px-4 pt-4 text-center">
+        <span class="d-inline-block topline"></span>
+        <p class="text-center text-white _title lead">Opciones</p>
+      </div>
+      <mat-divider class=""></mat-divider>
+    </div>
+
+    <mat-nav-list class="pt-0">
+      <div>
+        <a mat-list-item (click)="actualizarLista();">
+          <i class="mdi mdi-sync"></i>
+          <span class=" opt-title">Actualizar lista</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+
+      <div>
+        <a mat-list-item (click)="generarDocumento(modalDocumentoDatos);cerrarOpciones();">
+          <i class="mdi mdi-file-document-outline"></i>
+          <span class=" opt-title">Emitir documento</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+
+      <div>
+        <a mat-list-item (click)="generarContrato(modGenerarContrato);cerrarOpciones();">
+          <i class="mdi mdi-file-certificate-outline"></i>
+          <span class=" opt-title">Emitir resumen contrato</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+
+      <!--<div>
+        <a mat-list-item (click)="generarHistoriaClinica(modGenerarHistoriaClinica);cerrarOpciones();">
+          <i class="mdi mdi-folder-plus-outline"></i>
+          <span class=" opt-title">Generar historia clínica</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>-->
+
+    </mat-nav-list>
+
+  </div>
+</ng-template>

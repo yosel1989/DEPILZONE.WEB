@@ -1,0 +1,91 @@
+<div class="scard mb-5 mb-xl-10 popins">
+  <div class="card-header">
+    <div class="card-title m-0">
+      <h3 class="fw-bold m-0">Datos Generales</h3>
+    </div>
+    <a [routerLink]="'/ClientePerfil/'+idCliente+'/Ajustes'" matRipple class="sbtn btn btn-primary align-self-center m-0">Editar</a>
+  </div>
+  <div class="card-body py-0 px-3 overflow-hidden">
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Código</label>
+      <div class="col-lg-8 px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.id.toString().padStart(6,'0') }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Nombre Completo</label>
+      <div class="col-lg-8 px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.nombres }}  {{ cliente.apellidos }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Genero</label>
+      <div class="col-lg-8 px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.genero }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">N° Documento Identidad</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.documento }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Teléfono</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.telefono1 }}{{ cliente.telefono2 ? ' - ' + cliente.telefono2 : '' }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Correo</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.correo }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Distrito</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.distrito }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 border-bottom border-bottom-dashed bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Dirección</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.direccion }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="row py-3 bg-hover-light">
+      <label class="col-lg-4 fw-semibold text-muted fs-13px mb-0 px-4">Edad</label>
+      <div class="col-lg-8 fv-row px-4">
+        <ng-container [ngSwitch]="loadingCliente">
+          <span *ngSwitchCase="false" class="fw-bold fs-14px text-gray-800">{{ cliente.edad }}</span>
+          <div *ngSwitchCase="true" class="sk block rounded"></div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

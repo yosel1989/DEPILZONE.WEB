@@ -1,0 +1,26 @@
+﻿  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+       <div class="modal-content">
+          <div class="modal-header card-header">
+              <h5 class="modal-title">Asignar perfiles</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="cerrarModal()">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+
+          <div class="modal-body card-body">
+            <p class="text-muted">Tipo de documento: <b>{{ model?.nombre }}</b></p>
+            <ng-select2 [data]="perfiles"
+                        [options]="options"
+                        [width]="500"
+                        formControlName="perfiles"
+            ></ng-select2>
+          </div>
+
+          <div class="modal-footer card-footer">
+              <div class="form-row float-right">
+                  <button type="submit" class="btn btn-outline-primary"><i class="feather icon-save"></i>Guardar</button>
+                  <button type="reset"  class="btn btn-outline-danger" (click)="cerrarModal()"><i class="feather icon-slash"></i>Cancelar</button>
+              </div>
+          </div>
+      </div>
+  </form>

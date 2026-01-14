@@ -1,0 +1,748 @@
+<!-- MODAL CUPON APLICA -->
+<ng-template #modCitaCuponAplica let-modal let-close="close">
+  <app-cita-cupon-zona
+    [modal]="modalCitaCuponAplicaRef"
+    [datosCita]="cita">
+  </app-cita-cupon-zona>
+</ng-template>
+
+<!-- MODAL HORARIO -->
+<ng-template #modCitaHorario let-modal let-close="close">
+    <app-cita-horarios
+        [modal]="modalCitaHorarioRef"
+        [maestroSedes]="maestroSedes"
+        [maestroMaquinaSedes]="maestroMaquinaSedes"
+        [maestroZonasCorporales]="maestroZonasCorporales"
+        [datosCita]="cita">
+    </app-cita-horarios>
+</ng-template>
+
+<!-- MODAL SELECCION USUARIO -->
+<ng-template #modUsuarioSeleccion let-modal let-close="close">
+    <app-usuario-seleccion
+        (eventUsuarioSeleccionado)="eventUsuarioSeleccionado($event)"
+        [modal]="modalUsuarioSeleccionRef"
+        [idPerfil]="idPerfilBuscarUsuario"
+        [idSede]="cita.idSede">
+    </app-usuario-seleccion>
+</ng-template>
+
+<!-- MODAL CITA HISTORIAL -->
+<ng-template #modCitaHist let-modal let-close="close">
+    <app-cita-historial
+        [idCita]="cita.idCita"
+        [modal]="modalCitaHistorialRef">
+    </app-cita-historial>
+</ng-template>
+
+
+<!-- MODAL EVOLUCION TRATAMIENTO -->
+<ng-template #modEvolucionTratamiento let-modal let-close="close">
+  <app-evolucion-tratamiento-datos-modal
+    [idCita]="cita.idCita"
+    [modal]="modalHistoriaClinicaRef"
+    [cita]="cita"
+    [evolucionTratamiento]="evolucionTratamiento"
+    [collectionCitaDetalle]="collectionCitaDetalle"
+    [edit]="editarEvolucion">
+  </app-evolucion-tratamiento-datos-modal>
+</ng-template>
+
+<!-- SPINNER -->
+<ngx-spinner
+    [template]="rutaImageSpinner" >
+    <p style="color: white" > Cargando... </p>
+</ngx-spinner>
+
+<!-- CONDICION ESTADO CITA -->
+<ng-template #modCitaEstado let-modal let-close="close">
+    <app-cita-condicion-estado
+        [modal] = "modalCitaEstadoRef"
+        (eventoCondicionCambiada)="eventoCondicionCambiada($event)"
+        [datosCita] = "datosCitaCondicion">
+    </app-cita-condicion-estado>
+</ng-template>
+
+<!-- MEDICION ALTERNATIVA CITA -->
+<ng-template #modCitaMedicion let-modal let-close="close">
+  <app-cita-medicion-estado
+    [modal] = "modalCitaMedicionRef"
+    [idCita] = "cita.idCita"
+    [tipoMedicion]="tipoMedicion"
+    [citaMedicion]="citaMedicion">
+  </app-cita-medicion-estado>
+</ng-template>
+
+<div class="row">
+
+  <!-- DATOS CLIENTE Y CITA -->
+  <div class="col-sm-12">
+    <app-card [options]="false" [cardTitle]= "titulo" [cardTitle2]= "titulo2" [headerColor]="cita.colorEstado" [headerFontColor]="colorFuente">
+
+      <div class="form-row">
+
+        <div class="form-group col-md-6">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after">
+              <a class="text-primary" [href]="'ClientePerfil/' + this.cita?.cliente?.id" target="_blank">
+                <span *ngIf="cita.cliente.seudonimo != ''">{{cita.cliente.id}} - {{ cita.cliente.nombresCompletos}} - [{{cita.cliente.seudonimo}}] - HC ({{ cita.cliente.idHistoriaClinica }})</span>
+                <span *ngIf="cita.cliente.seudonimo == ''">{{cita.cliente.id}} - {{ cita.cliente.nombresCompletos}} - HC ({{ cita.cliente.idHistoriaClinica }})</span>
+              </a>
+            </div>
+            <label>Nombre del paciente</label>
+            <span class="icon"><span class="dicon user m-auto"></span></span>
+          </div>
+
+        </div>
+        <div class="form-group col-md-3">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after text-dark">{{ cita?.cliente?.documento }}</div>
+            <label>Número de documento</label>
+            <span class="icon"><span class="dicon person-document m-auto"></span></span>
+          </div>
+
+        </div>
+        <div class="form-group col-md-3">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after text-dark">{{ cita?.cliente?.numerosCelulares }}</div>
+            <label>Números celulares</label>
+            <span class="icon"><span class="dicon phone m-auto"></span></span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-5">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after text-dark">{{ cita?.sede }}</div>
+            <label>Sede de cita</label>
+            <span class="icon"><span class="dicon sede m-auto"></span></span>
+          </div>
+
+        </div>
+        <div class="form-group col-md-3">
+
+          <div class="group-floating form-start-icon disabled" >
+            <div class="after text-dark">{{ cita?.fecha | date: formatoFecha }}</div>
+            <label>Fecha de cita</label>
+            <span class="icon"><span class="dicon calendar m-auto"></span></span>
+          </div>
+
+        </div>
+        <div class="form-group col-md-3">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after text-dark">{{ cita?.horaInicio | date: formatoHora }}</div>
+            <label>Hora de inicio</label>
+            <span class="icon"><span class="dicon o-clock m-auto"></span></span>
+          </div>
+
+        </div>
+
+        <div class="form-group col-md-1">
+          <div class="input-group input-group-sm" style="width: 0px;" id="divCircular">
+              <span [placement]="'bottom'" (click)="activarConfirmada()" [ngClass]="esConfirmada ? 'button-green' : 'button-gray'" ngbTooltip="Cita confirmada" class="input-group-text" style="border: 0px;">
+                  <i class="fa fa-check text-c-white f-10" style="margin-left: -8px; color: white;"></i>
+              </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <!--<div class="form-group col-md-3">
+          <div class="form-floating">
+            <select class="custom-select" [(ngModel)]="cita.idMedioContacto" id="idMedioContacto"  name="idMedioContacto" [disabled]="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR">
+              <option [value]="0" selected>---Seleccionar---</option>
+              <option *ngFor="let medio of maestroMedioContacto" [value]="medio.id" >{{ medio.nombre }}</option>
+            </select>
+            <label for="idMedioContacto">Medio de contacto</label>
+          </div>
+        </div>-->
+
+        <div class="form-group col-md-3">
+          <div class="form-floating form-start-icon">
+            <select class="custom-select" id="tipocliente" [(ngModel)]="cita.idTipoCliente" name="tipocliente" [disabled]="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR">
+              <option [value]="0" selected>...SELECCIONAR TIPO CLIENTE...</option>
+              <option [value]="tipoCliente.idTipoCliente" *ngFor="let tipoCliente of maestroTipoCliente">{{tipoCliente.tipoCliente}}</option>
+            </select>
+            <label for="tipocliente">Tipo de cliente</label>
+            <span class="icon"><span class="dicon type-person m-auto"></span></span>
+          </div>
+        </div>
+
+        <div class="form-group col-md-3">
+          <div class="form-floating form-start-icon">
+            <select class="custom-select" id="tipocita" [(ngModel)]="cita.idTipoCita"  name="tipocita" [disabled]="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR">
+              <option [value]="0" selected>---Seleccionar---</option>
+              <option [value]="tipoCita.idTipoCita" *ngFor="let tipoCita of maestroTipoCita">{{tipoCita.nombre}}</option>
+            </select>
+            <label for="tipocita">Tipo de cita</label>
+            <span class="icon"><span class="dicon calendar-question m-auto"></span></span>
+          </div>
+        </div>
+
+        <div class="form-group col-md-3">
+
+          <div class="group-floating form-start-icon disabled">
+            <div class="after text-dark">{{ cita.maquina?.descripcion }}</div>
+            <label>Maquina</label>
+            <span class="icon"><span class="dicon machine m-auto"></span></span>
+          </div>
+
+        </div>
+
+        <div class="form-group col-md-3">
+          <div class="form-floating form-start-icon">
+            <select class="custom-select" id="idServicio" [(ngModel)]="cita.idServicio"  name="idServicio" [disabled]="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR" disabled >
+              <option [value]="0" selected>---Seleccionar---</option>
+              <option [value]="serv.id" *ngFor="let serv of servicios">{{serv.nombre}}</option>
+            </select>
+            <label for="idServicio">Tipo de servicio</label>
+            <span class="icon"><span class="dicon machine m-auto"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATENDIDO POR -->
+      <div class="form-row" *ngIf="mostrarCtrlAtendidoPor">
+        <div class="form-group col-md-4">
+          <div class="form-floating form-start-icon">
+            <input type="text"
+                   class="form-control"
+                   id="atendidoPor"
+                   name="atendidoPor"
+                   placeholder=" "
+                   [attr.atendidoPor-idUsuario]="cita.idUsuarioAtendidoPor"
+                   [disabled]="cita.accionCita == 1"
+                   [value]="cita.usuarioAtendidoPor"
+                   (click)="abrirSelecionarUsuario(modUsuarioSeleccion)">
+            <label for="atendidoPor">Atendido por</label>
+            <span class="icon">
+                <span class="dicon user m-auto"></span>
+              </span>
+          </div>
+
+        </div>
+      </div>
+
+    </app-card>
+  </div>
+
+  <!-- CONTENIDO NOTAS AVISOS DETALLES -->
+  <div class="col-sm-12">
+    <div class="form-row">
+
+      <div class="form-group col-md-4">
+
+        <form [formGroup]="frmNotas">
+          <app-card [hidHeader]="false" cardTitle="Historia notas" [options]="false" cardClass="msg-card mb-0" blockClass="card-body msg-block">
+            <div class="h-list-body">
+              <perfect-scrollbar #scrollNota ngClass="datta-scroll" [usePSClass]="'datta'" [disabled]="null" [autoPropagation] ="true">
+                <div class="msg-user-chat scroll-div">
+                  <div class="main-friend-chat">
+                    <div *ngIf="cita != null">
+                      <div *ngFor="let nota of cita.citaMensajeNotas.slice().reverse()" class="media chat-messages">
+                        <div style="padding-right: 8px; padding-top: 3px;">
+                          <h5 [placement]="'right'" [ngbTooltip]="nota.usuarioRegistra" class="globo d-flex theme-bg2">{{ nota.inicialesUsuario  }}</h5>
+                        </div>
+
+                        <div class="media-body chat-menu-content">
+                          <div><p class="chat-cont">{{ nota.nota }}</p></div>
+                          <p class="chat-time">{{ nota.fechaRegistra | date: formatoFechaHora }} &nbsp;
+                            <i *ngIf="nota.id == 0" (click)="delNotaCita(nota.fechaRegistra, nota.nota)" class="feather icon-trash-2" title="Eliminar nota"></i>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </div>
+
+            <div></div>
+            <div *ngIf="AccionesCita.EDITAR || AccionesCita.VER || AccionesCita.NUEVA || AccionesCita.SIGUIENTE || AccionesCita.CONFIRMAR" class="msg-form">
+              <div class="input-group mb-0">
+                <div class="input-group input-group-sm">
+                  <input type="text" class="form-control msg-send-chat" formControlName="nota" (keyup.enter)="addNotasCita()" placeholder="Ingresar nota . . .">
+                  <div *ngIf="cita.citaMensajeNotas.length > 0" class="input-group-append">
+                    <label class="input-group-text" ><i class="fas fa-trash" style="color:red" (click)="eliminarTodosLosMensajes('nota')"></i></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </app-card>
+        </form>
+      </div>
+
+      <div class="form-group col-md-4">
+        <form [formGroup]="frmAvisos">
+          <app-card [hidHeader]="false" cardTitle="Historia avisos" [options]="false" cardClass="msg-card mb-0" blockClass="card-body msg-block">
+
+            <div class="h-list-body">
+              <perfect-scrollbar #scrollAviso ngClass="datta-scroll" [usePSClass]="'datta'" [disabled]="null" [autoPropagation] ="true">
+                <div class="msg-user-chat scroll-div">
+                  <div class="main-friend-chat">
+                    <div *ngIf="cita != null">
+                      <div *ngFor="let aviso of cita.citaMensajeAvisos.slice().reverse()" class="media chat-messages">
+                        <div style="padding-right: 8px; padding-top: 3px;">
+                          <h5 [placement]="'right'" [ngbTooltip]="aviso.usuarioRegistra" class="globo d-flex theme-bg2">{{ aviso.inicialesUsuario  }}</h5>
+                        </div>
+
+                        <div class="media-body chat-menu-content">
+                          <div><p class="chat-cont">{{ aviso.aviso }}</p></div>
+                          <p class="chat-time">{{ aviso.fechaRegistra | date: formatoFechaHora }} &nbsp;
+                            <i *ngIf="aviso.id == 0" (click)="delAvisoCita(aviso.fechaRegistra, aviso.aviso)" class="feather icon-trash-2" title="Eliminar aviso"></i>
+                          </p>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </div>
+
+            <div class="msg-form">
+              <div class="input-group mb-0">
+                <div class="input-group input-group-sm">
+                  <input type="text" class="form-control msg-send-chat" formControlName="aviso" (keyup.enter)="addAvisosCita()" placeholder="Ingresar aviso . . .">
+                  <div *ngIf="cita.citaMensajeAvisos.length > 0" class="input-group-append">
+                    <label class="input-group-text" ><i class="fas fa-trash" style="color:red" (click)="eliminarTodosLosMensajes('aviso')" ></i></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </app-card>
+        </form>
+      </div>
+
+      <div class="form-group col-md-4">
+        <form [formGroup]="frmDetalles">
+          <app-card [hidHeader]="false" cardTitle="Historia detalles" [options]="false" cardClass="msg-card mb-0" blockClass="card-body msg-block">
+
+            <div class="h-list-body">
+              <perfect-scrollbar #scrollDetalle ngClass="datta-scroll" [usePSClass]="'datta'" [disabled]="null" [autoPropagation] ="true">
+                <div class="msg-user-chat scroll-div">
+                  <div class="main-friend-chat">
+                    <div *ngIf="cita != null">
+                      <div *ngFor="let detalle of cita.citaMensajeDetalles.slice().reverse()" class="media chat-messages">
+                        <div style="padding-right: 5px; padding-top: 3px;">
+                          <h5 [placement]="'right'" [ngbTooltip]="detalle.usuarioRegistra" class="globo d-flex theme-bg2">{{ detalle.inicialesUsuario  }}</h5>
+                        </div>
+
+                        <div class="media-body chat-menu-content">
+                          <div><p class="chat-cont">{{ detalle.detalle }}</p></div>
+                          <p class="chat-time">{{ detalle.fechaRegistra | date: formatoFechaHora }} &nbsp;
+                            <i *ngIf="detalle.id == 0" (click)="delDetalleCita(detalle.fechaRegistra, detalle.detalle)" class="feather icon-trash-2" title="Eliminar detalle"></i>
+                          </p>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </div>
+
+            <div class="msg-form">
+              <div class="input-group mb-0">
+                <div class="input-group input-group-sm">
+                  <input type="text" class="form-control msg-send-chat" formControlName="detalle" (keyup.enter)="addDetallesCita()" placeholder="Ingresar detalles . . .">
+                  <div *ngIf="cita.citaMensajeDetalles.length > 0" class="input-group-append">
+                    <label class="input-group-text" ><i class="fas fa-trash" style="color:red" (click)="eliminarTodosLosMensajes('detalle')"></i></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </app-card>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZONAS ELEGIDAS -->
+  <div class="col-sm-12">
+    <app-card [options]="false" [customHeader]="false" [hidHeader]="false" cardTitle="Zonas elegidas">
+      <div class="table table-sm-responsive">
+        <table id="responsive-table-model" class="display table dt-responsive nowrap" style="width:100%">
+          <thead>
+          <tr>
+            <th>RE. TTO</th>
+            <th>PAG. WEB</th>
+            <th>ZONAS</th>
+            <th>ELEGIR PROMOCIÓN</th>
+            <th>SESIÓN</th>
+            <th>PRECIO</th>
+            <th>MIN.</th>
+            <th>AGENDADO</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let zonaCorporal of cita.zonasCorporales;" [attr.fila-id]="zonaCorporal.idZona">
+
+            <td class="text-center">
+              <div class="checkbox checkbox-info d-inline">
+                <input type="checkbox" [id]="'retroTto'+zonaCorporal.idZona" [checked]="zonaCorporal.retroTratam" (change)="activarRetroTto($event,zonaCorporal.idZona)" [disabled]="!activarCampos()">
+                <label [for]="'retroTto'+zonaCorporal.idZona" class="cr mb-0"></label>
+              </div>
+            </td>
+            <td class="text-center">
+              <div class="checkbox checkbox-info d-inline">
+                <input type="checkbox" [id]="'pagoWeb'+zonaCorporal.idZona" [checked]="zonaCorporal.pagoWeb" (change)="activarPagoWeb($event,zonaCorporal.idZona)" [disabled]="!activarCampos()">
+                <label [for]="'pagoWeb'+zonaCorporal.idZona" class="cr mb-0"></label>
+              </div>
+            </td>
+            <td>
+              <span class="position-relative"><span *ngIf="aplicaDescuentoAdicional(zonaCorporal.idZona) && descuentoAdicional" class="porcentaje">-{{ descuentoAdicional }}%</span>{{ zonaCorporal.descripcion }}</span>
+              <div class="input-group input-group-sm">
+                <input [attr.zona-id]="zonaCorporal.idZona" [value]= "zonaCorporal.descripcion" class="form-control txtBox" required  type="hidden">
+              </div>
+            </td>
+            <td>
+              <!-- MOSTRAR SELECT SEGUN SI LA CITA YA EXISTE O ES NUEVA -->
+              <div *ngIf="cita.accionCita != 4 && cita.accionCita != 2; else nuevaCita">
+                <!-- ACTUALIZACION -->
+                <div class="input-group input-group-sm">
+                  <div class="input-group-prepend">
+                    <label class="input-group-text" [placement]="'top'" ngbTooltip="Promoción"><i class="fas fa-percentage"></i></label>
+                  </div>
+                  <select #promocion [attr.promocion-idZona]="zonaCorporal.idZona"
+                          class="custom-select"
+                          name="promocion"
+                          [disabled]="cboPromocionDeshabilitado"
+                          (change)="ponerPrecio(promocion.value, zonaCorporal.idZona)">
+                    <option [selected]="zonaCorporal.idPromocionPrecio == promocion.idPromocionPrecio"
+                            [value]="promocion.idPromocionPrecio"
+                            *ngFor="let promocion of zonaCorporal.promociones" [title]="promocion.descripcion">
+                      {{'[' + promocion.precioPromocion + '] ' + promocion.descripcion}}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <ng-template #nuevaCita>
+                <!-- NUEVO -->
+                <div class="input-group input-group-sm">
+                  <div class="input-group-prepend"><label class="input-group-text" [placement]="'top'" ngbTooltip="Promoción"><i class="fas fa-percentage"></i></label></div>
+                  <select #promocion2 [attr.promocion-idZona]="zonaCorporal.idZona"
+                          class="custom-select"
+                          name="promocion"
+                          (change)="ponerPrecio(promocion2.value, zonaCorporal.idZona)"
+                          >
+                    <option [value]="0">...SELECCIONE PROMOCIÓN...</option>
+                    <option [selected]="zonaCorporal?.idPromocionPrecio == promocion?.idPromocionPrecio" [value]="promocion?.idPromocionPrecio"
+                            *ngFor="let promocion of zonaCorporal.promociones">
+                      {{'[' + promocion?.precioPromocion + '] ' + promocion?.descripcion}}
+                    </option>
+                  </select>
+                </div>
+
+              </ng-template>
+            </td>
+            <!-- SESION -->
+            <td>
+              <div class="input-group input-group-sm">
+                <input [attr.sesion-idZona]="zonaCorporal.idZona"  [(ngModel)]="zonaCorporal.sesion" [value]= "zonaCorporal.sesion" class="form-control txtBox" required type="text">
+              </div>
+            </td>
+            <!-- PRECIO -->
+            <td>
+              <div class="d-flex">
+                <input  [attr.precio-idZona]="zonaCorporal.idZona" [(ngModel)]="zonaCorporal.precio" (ngModelChange)="actualizaPrecio($event, zonaCorporal.idZona)" class="form-control txtBox p-0"  currencyMask [options]="options" required  name="preciopromocion" type="text"
+                        [value]="getPrecio(zonaCorporal.precio)">
+                <!--<span *ngIf="aplicaDescuentoAdicional(zonaCorporal.idZona) && descuentoAdicional" class="ml-2 font-weight-bold">{{getPrecioDescuento(zonaCorporal.precio)}}</span>-->
+                <span *ngIf="zonaCorporal.precioDescuento" class="ml-2 font-weight-bold">{{zonaCorporal.precioDescuento | currency:'S/ '}}</span>
+              </div>
+
+            </td>
+            <!-- DURACION  -->
+            <td>
+              <div class="input-group input-group-sm">
+                <input [attr.duracion-idZona]="zonaCorporal.idZona" [id]="'duracionIdZona'+zonaCorporal.idZona" [value]= "zonaCorporal.duracion" class="form-control txtBox" required  type="text" readonly>
+              </div>
+            </td>
+            <!-- USUARIO QUE AGENDA -->
+            <td>
+              <div *ngIf="zonaCorporal.sesion == 1" class="input-group input-group-sm" (click)="abrirSelecionarUsuario(modUsuarioSeleccion, zonaCorporal,true)">
+                <div class="input-group-prepend"><span class="input-group-text" [placement]="'top'" ngbTooltip="Usuario que agenda"><i class="fas fa-user"></i></span></div>
+                <input type="text" class="form-control"
+                       [value]="zonaCorporal.usuarioAgendado"
+                       [attr.usuarioAgendado-idZona]="zonaCorporal.idZona"
+                       [attr.usuarioAgendado-idUsuario]="zonaCorporal.idUsuarioAgendado"
+                       name="nombreusuario"
+                       [disabled]="cboPromocionDeshabilitado || (zonaCorporal.sesion > 1)">
+              </div>
+            </td>
+            <!-- OPCION ELIMINAR -->
+            <td>
+              <button *ngIf="(cita.accionCita == 2 || cita.accionCita == 4)" type="button" class="btn btn-outline-danger d-inline-flex btn-sm m-0 p-1" ngbTooltip="Eliminar" (click)="eliminarZona(zonaCorporal.idZona)"><i class="mdi mdi-close m-0"></i></button>
+            </td>
+          </tr>
+          <!-- TOTALIZADO -->
+          <tr>
+            <td>
+              <div class="input-group input-group-sm">
+                <input value= "TOTAL" class="form-control txtBox b" type="text" readonly>
+              </div>
+            </td>
+            <td colspan="3">
+              <div class="input-group input-group-sm d-inline-flex w-auto">
+                <div class="input-group-prepend">
+                  <label class="input-group-text" for="inputGroupSelect01">DSCTO EXTRA %</label>
+                </div>
+                <select #descuento class="custom-select" id="inputGroupSelect01" [formControl]="idDescuento" (change)="actualizarDescuento($event)" >
+                  <option [value]="0" selected>-- Seleccionar --</option>
+                  <option *ngFor="let cupon of collectionCupones" [value]="cupon.id">{{ cupon.porcentaje }}</option>
+                </select>
+                <div class="input-group-append">
+                  <button class="btn btn-primary" type="button" (click)="mostrarModalCuponAplica(modCitaCuponAplica)"  [disabled]="!activarCampos()"><i class="mdi mdi-playlist-check m-0" ></i></button>
+                </div>
+              </div>
+
+              <div class="input-group input-group-sm d-inline-flex w-auto ml-3">
+                <div class="input-group-prepend">
+                  <label class="input-group-text">CUPON</label>
+                </div>
+                <input type="text" class="form-control text-uppercase" [formControl]="cuponDescuento" [disabled]="!activarCampos()">
+              </div>
+            </td>
+            <td>
+
+            </td>
+            <td class="text-right">
+              <div *ngIf="totalPrecio != precioNeto" ><span class="text-dark oldPrice">{{ totalPrecio | currency: 'S/ ' }}</span></div>
+              <div class="font-weight-bold"><span>{{ precioNeto | currency: 'S/ ' }}</span></div>
+              <input [value]= "precioNeto | currency: 'S/ '" class="form-control txtBox b" type="hidden" readonly>
+            </td>
+            <td>
+              <div class="input-group input-group-sm">
+                <input [value]= "totalDuracion" class="form-control txtBox b" type="text" readonly>
+              </div>
+            </td>
+            <td>
+
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+
+  <!-- EVOLUCIÓN DEL TRATAMIENTO -->
+  <div *ngIf="!AccionesCita.NUEVA" class="col-12">
+
+    <app-card [options]="true" [reload]="true" (reloadCallback)="obtenerEvolucionTratamiento()"  [customHeader]="false" [hidHeader]="false" cardTitle="Evolución del tratamiento" [cardTitle2]="carSubTitleEvolucion">
+
+      <div *ngIf="ldEvolucionTratamiento">
+        <div class="sk list-item mb-1"></div>
+        <div class="sk list-item mb-1"></div>
+        <div class="sk list-item mb-1"></div>
+        <div class="sk list-item"></div>
+      </div>
+
+      <mat-list *ngIf="!ldEvolucionTratamiento" class="historial-clinico pt-0">
+        <mat-list-item *ngFor="let evolucionTratamientoZona of evolucionTratamiento.zonas; let i = index" class="border rounded mb-1 hover historia" (click)="visualizarOpciones()">
+          <mat-icon mat-list-icon>accessibility</mat-icon>
+          <div mat-line class="font-weight-bold">{{ evolucionTratamientoZona.zona }}</div>
+          <div mat-line><small>(S{{ evolucionTratamientoZona.sesion }}) - ({{ evolucionTratamientoZona.fechaRegistro | date: 'dd-MM-yyyy HH:mm:ss' }})</small></div>
+          <div *ngIf="usuarioActual.idperfil === tipoPerfil.SUPERVISOR || usuarioActual.idperfil === tipoPerfil.ADMINISTRADOR || usuarioActual.idperfil === tipoPerfil.SISTEMAS" class="d-flex flex-column">
+            <div class="d-block text-right">
+              <button mat-mini-fab class="bg-primary" (click)="$event.preventDefault();$event.stopPropagation();verFotos(evolucionTratamientoZona)">
+                <mat-icon>photo_camera</mat-icon>
+              </button>
+            </div>
+          </div>
+        </mat-list-item>
+      </mat-list>
+
+    </app-card>
+  </div>
+
+</div>
+
+
+
+
+<!-- BOTONERA ESCRITORIO -->
+<ul class="botonera-escritorio">
+  <li>
+    <button type="button" matRipple *ngIf="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR" class="btn btn-warning btn-icon"   [placement]="'bottom'" ngbTooltip="Editar"            (click)= "citaEditar()">                     <i class="mdi mdi-calendar-edit"></i></button>
+    <button type="button" matRipple *ngIf="AccionesCita.ATENDER"    class="btn bg-green-dark btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Marcar Atendida" (click)="citaAtendida()">         <i class="far fa-hand-point-up"></i>     </button>
+    <button type="button" matRipple *ngIf="AccionesCita.EDITAR || AccionesCita.NUEVA || AccionesCita.SIGUIENTE"     class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Grabar"          (click)="citaGrabar()" >           <i class="mdi mdi-content-save-outline"></i>               </button>
+    <button type="button" matRipple *ngIf="AccionesCita.VER || AccionesCita.CONFIRMAR"  class="btn btn-success btn-icon"   [placement]="'bottom'" ngbTooltip="Confirmar"       (click)="citaEstado(modCitaEstado, 6)">       <i class="mdi mdi-calendar-check"></i>    </button>
+    <button type="button" matRipple *ngIf="(AccionesCita.VER || AccionesCita.CONFIRMAR) && cita.idEstado != CitaEstado.ATENDIDA"  class="btn btn-dark btn-icon"      [placement]="'bottom'" ngbTooltip="Cancelar"        (click)="citaEstado(modCitaEstado, 8)">        <i class="mdi mdi-cancel"></i>               </button>
+    <button type="button" matRipple *ngIf="AccionesCita.ATENDER || AccionesCita.EDITAR || AccionesCita.VER || AccionesCita.CONFIRMAR"   class="btn btn-secondary btn-icon" [placement]="'bottom'" ngbTooltip="Ver historial"   (click)="historial(modCitaHist)"> <i class="mdi mdi-history"></i>            </button>
+    <button type="button" matRipple *ngIf="(AccionesCita.VER || AccionesCita.CONFIRMAR) && cita.idEstado != CitaEstado.ATENDIDA"    class="btn btn-danger btn-icon"    [placement]="'bottom'" ngbTooltip="Anular"          (click)="citaEstado(modCitaEstado, 9)">          <i class="mdi mdi-calendar-remove"></i>    </button>
+    <button type="button" matRipple *ngIf="AccionesCita.VER || AccionesCita.CONFIRMAR"  class="btn bg-c-purple btn-icon"   [placement]="'bottom'" ngbTooltip="Pendiente"       (click)="citaEstado(modCitaEstado, 30)">       <i class="mdi mdi-calendar-alert text-white"></i>    </button>
+    <button type="button" matRipple *ngIf="AccionesCita.EDITAR || AccionesCita.SIGUIENTE || AccionesCita.NUEVA"  class="btn btn-primary btn-icon"   [placement]="'bottom'" ngbTooltip="Horario"         (click)="irHorario(modCitaHorario);">           <i class="mdi mdi-calendar-month-outline"></i>       </button>
+    <button type="button" matRipple *ngIf="AccionesCita.VER && (cita.idEstado == CitaEstado.CONFIRMADA || cita.idEstado == CitaEstado.ATENDIDA)" class="btn btn-primary btn-icon"   [placement]="'bottom'" [ngbTooltip]="(evolucionTratamiento.id ? 'Editar ' : 'Registrar ') + 'evolución del tratamiento'"          (click)="evolucionTratamientoGrabar(modEvolucionTratamiento, !!evolucionTratamiento.id )" ><i class="mdi mdi-clipboard-text-clock-outline"></i></button>
+    <button type="button" matRipple *ngIf="AccionesCita.VER && cita.idEstado == CitaEstado.ATENDIDA" class="btn btn-icon" [ngClass]="citaSatisfaccion?'btn-primary active':'btn-secondary'" [placement]="'bottom'" [ngbTooltip]="(citaSatisfaccion?'Ver':'Grabar') +' satisfacción del cliente'"  (click)="citaMedicionGrabar(modCitaMedicion,1)"><i class="mdi mdi-emoticon-happy-outline"></i></button>
+    <button type="button" matRipple *ngIf="AccionesCita.VER && cita.idEstado == CitaEstado.ATENDIDA" class="btn btn-icon" [ngClass]="citaEfectividad?'btn-primary active':'btn-secondary'"   [placement]="'bottom'" [ngbTooltip]="(citaEfectividad?'Ver':'Grabar') +' efectividad del tratamiento'"  (click)="citaMedicionGrabar(modCitaMedicion,2)"><i class="far fa-thumbs-up"></i></button>
+    <button type="button" matRipple *ngIf="verBotonCambiarFechaLlamada()" class="btn btn-icon btn-primary"   [placement]="'bottom'" ngbTooltip="Editar Fecha llamar" (click)="cambiarFechaAsignacion()"><i class="mdi mdi-phone-alert"></i></button>
+  </li>
+</ul>
+
+<!-- Menu Movil -->
+<div class="float-menu">
+  <button mat-fab color="primary" class="bg-primary" (click)="verOpciones()">
+    <mat-icon>settings</mat-icon>
+  </button>
+</div>
+
+<ng-template let-bottomSheetRef="bottomSheetRef" #menuMovil >
+  <div class="_content" >
+    <div class="_header">
+      <div class="px-4 pt-4 text-center">
+        <span class="d-inline-block topline"></span>
+        <p class="text-center _title lead">Opciones</p>
+      </div>
+      <mat-divider class=""></mat-divider>
+    </div>
+    <mat-nav-list class="pt-0">
+      <div *ngIf="AccionesCita.ATENDER">
+        <a mat-list-item (click)="citaAtendida()">
+          <i class="mat-list-icon far fa-hand-point-up"></i>
+          <span class=" opt-title">Marcar atendida</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.ATENDER || AccionesCita.VER || AccionesCita.CONFIRMAR">
+        <a mat-list-item (click)="citaEditar();cerrarOpciones();">
+          <mat-icon mat-list-icon>edit</mat-icon>
+          <span mat-line class=" opt-title">Editar cita</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.EDITAR || AccionesCita.NUEVA || AccionesCita.SIGUIENTE">
+        <a mat-list-item (click)="citaGrabar();cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-content-save-outline"></i>
+          <span class=" opt-title">Grabar cita</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="(AccionesCita.VER || AccionesCita.CONFIRMAR) && cita.idEstado != CitaEstado.ATENDIDA">
+        <a mat-list-item (click)="citaEstado(modCitaEstado, 9);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-calendar-remove"></i>
+          <span class=" opt-title">Anular cita</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.VER || AccionesCita.CONFIRMAR">
+        <a mat-list-item (click)="citaEstado(modCitaEstado, 6);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-calendar-check"></i>
+          <span class=" opt-title">Confirmar cita</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="(AccionesCita.VER || AccionesCita.CONFIRMAR) && cita.idEstado != CitaEstado.ATENDIDA">
+        <a mat-list-item (click)="citaEstado(modCitaEstado, 8);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-cancel"></i>
+          <span class=" opt-title">Cancelar cita</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.VER || AccionesCita.CONFIRMAR">
+        <a mat-list-item (click)="citaEstado(modCitaEstado, 30);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-calendar-alert"></i>
+          <span class=" opt-title">Marcar pendiente</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.EDITAR || AccionesCita.SIGUIENTE || AccionesCita.NUEVA">
+        <a mat-list-item (click)="irHorario(modCitaHorario);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-calendar-month"></i>
+          <span class=" opt-title">Horario</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div>
+        <a mat-list-item (click)="historial(modCitaHist);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-history"></i>
+          <span class=" opt-title">Ver historial de registro</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+      <div *ngIf="AccionesCita.VER && (cita.idEstado == CitaEstado.CONFIRMADA || cita.idEstado == CitaEstado.ATENDIDA)">
+        <a mat-list-item (click)="evolucionTratamientoGrabar(modEvolucionTratamiento, !!evolucionTratamiento.id );cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-clipboard-text-clock-outline"></i>
+          <span class=" opt-title">{{ evolucionTratamiento.id ? 'Editar' : 'Registrar' }} evolución del tratamiento</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+
+      <div *ngIf="AccionesCita.VER && cita.idEstado == CitaEstado.ATENDIDA">
+        <a mat-list-item (click)="citaMedicionGrabar(modCitaMedicion,1);cerrarOpciones();">
+          <i class="mat-list-icon mdi mdi-emoticon-happy-outline"></i>
+          <span class=" opt-title">{{ (citaSatisfaccion?'Ver':'Grabar') +' satisfacción del cliente' }}</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+
+      <div *ngIf="AccionesCita.VER && cita.idEstado == CitaEstado.ATENDIDA">
+        <a mat-list-item (click)="citaMedicionGrabar(modCitaMedicion,2);cerrarOpciones();">
+          <i class="mat-list-icon far fa-thumbs-up"></i>
+          <span class=" opt-title">{{ (citaEfectividad?'Ver':'Grabar') +' efectividad del tratamiento' }}</span>
+        </a>
+        <mat-divider></mat-divider>
+      </div>
+    </mat-nav-list>
+  </div>
+</ng-template>
+
+
+
+<!-- Opciones evolución del tratamiento -->
+<ng-template #modalOpcionesEvolucion let-modal let-close="close" let-d="dismiss" class="fadeIn">
+  <div class="modal-header">
+    <h5 class="modal-title">Opciones de la evolución del tratamiento</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modal.close()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="modal-body">
+    <div class="form-row">
+      <div class="col-4">
+        <button  type="button" class="btn btn-outline-warning w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Editar" (click)="evolucionTratamientoGrabar(modEvolucionTratamiento,true);modal.close()"><i class="mdi mdi-square-edit-outline"></i>Editar</button>
+      </div>
+      <div class="col-4">
+        <button type="button" class="btn btn-outline-secondary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Exportar pdf" (click)="exportarHistoriaClinicaPdf();modal.close()"><i class="mdi mdi-file-excel-outline"></i>Exportar</button>
+      </div>
+      <div class="col-4">
+        <button  type="button" class="btn btn-outline-primary w-100 m-0 d-inline-flex justify-content-center" [placement]="'bottom'" ngbTooltip="Ver pdf" (click)="exportarHistoriaClinicaPdf(true);modal.close()"><i class="mdi mdi-eye-outline"></i>Ver</button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+
+<!-- MOSTRAR FOTOS -->
+<ng-template #modalFotosEvolucion let-modal let-close="close" let-d="dismiss" class="fadeIn">
+  <div class="modal-header">
+    <h5 class="modal-title">Imagenes de zona</h5>
+    <button type="button" class="close basic-close" data-dismiss="modal" aria-label="Close" (click)="modal.close()"><span aria-hidden="true">&times;</span></button>
+  </div>
+  <div class="modal-body">
+
+    <ngb-carousel *ngIf="fotos.length">
+      <ng-template ngbSlide *ngFor="let foto of fotos">
+        <div class="picsum-img-wrapper p-5">
+          <img class="image-carousel" [src]="foto" alt="Random first slide">
+        </div>
+        <div class="carousel-caption pb-0">
+          <p class="mb-0">{{ zonaEvolucionTratamiento.zona }}</p>
+        </div>
+      </ng-template>
+    </ngb-carousel>
+
+  </div>
+</ng-template>

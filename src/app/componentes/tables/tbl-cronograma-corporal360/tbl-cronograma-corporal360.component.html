@@ -1,0 +1,45 @@
+<table class="table table-layout-fixed popins">
+    <thead>
+    <tr class="bg-white">
+      <td class="text-center align-middle w-150px">
+        <span class="bg-light-indigo cursor-default rounded d-flex h-37px">
+          <fontawesome-svg class="m-auto" icon="calendar-arrow" [width]="24" [height]="24" type="light"></fontawesome-svg>
+        </span>
+      </td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">LUN</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">MAR</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">MIE</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">JUE</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">VIE</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">SAB</span></td>
+      <td><span class="rounded bg-indigo px-2 py-2 d-block text-center f-w-500 text-white w-100">DOM</span></td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let week of weeks; let i = index;">
+      <td>
+        <div class="d-flex">
+          <button type="button" class="btn sbtn btn-icon btn-danger shadow btn-shadow-danger w-35px mr-2 h-41px" (click)="trashWeek(i)">
+            <fontawesome-svg icon="trash-can" type="regular" [width]="20" [height]="20" class="m-auto"></fontawesome-svg>
+          </button>
+          <div class="btn sbtn cursor-default bg-light-indigo w-100 ms-3 text-indigo no-pointer-events text-nowrap h-41px">
+            <span class="d-block text-truncate">#{{i+1}} Sem</span>
+            <!--<span class="d-block">{{ week[0].date | date: 'dd-MM-yyyy' }}</span>
+            <span class="d-block">{{ week[(week.length-1)].date | date: 'dd-MM-yyyy' }}</span>-->
+          </div>
+        </div>
+      </td>
+      <td *ngFor="let day of week">
+        <button matRipple class="btn btn-light btn-light-hover w-100 btn-shadow hover-shadow position-relative m-0" (click)="onSelectSchedule(day.date)">
+          +
+          <span class="position-absolute top-0 start-0 bottom-0 fs-1 d-flex flex-column">
+                  <span class="d-block mt-auto lh-1 fs-20px">{{ day.date | date: 'dd' }}</span>
+                  <span class="d-block text-uppercase small mb-auto fs-11px f-w-500 lh-1">{{ day.date | date: 'MMM' : '': 'es-PE' }}</span>
+                </span>
+        </button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+

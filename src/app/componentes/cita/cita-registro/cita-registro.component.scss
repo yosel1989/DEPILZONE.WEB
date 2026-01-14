@@ -1,0 +1,198 @@
+.globo{
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    color: white;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+}
+
+.msg-card {
+    .msg-user-list {
+        height: 100% !important;
+    }
+    .h-list-body{
+        max-height: 200px;
+        display: block;
+        height: 100vh;
+    }
+}
+.h-list-body{
+  max-height: 200px;
+  display: block;
+  height: 100vh;
+}
+
+perfect-scrollbar {
+    max-width: 100%;
+    max-height: 200px;
+}
+
+.chat-cont {
+    padding: 5px 10px !important;
+}
+.chat-time i,
+.chat-time {
+    font-size: 9px !important;
+    margin: 0 !important;
+}
+
+.msg-user-chat {
+    padding-top: 0 !important;
+    background-color: white;
+}
+
+
+td {
+    padding: 5px;
+}
+
+//STILO DE INPUT TEXT
+.txtBox {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px;
+    border-color: white;
+    background-color: white;
+    text-align: right;
+    padding-left: 0px;
+  }
+  input:focus,
+  input.form-control:focus {
+    outline: none !important;
+    outline-width: 0 !important;
+    box-shadow: none;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+  }
+
+
+  //ANCHOS DE COLUMNAS
+//thead> tr>:nth-child(1),
+//tbody> tr>:nth-child(1) { width: 20%; }
+//thead> tr>:nth-child(2),
+//tbody> tr>:nth-child(2) { width: 30%; }
+//thead> tr>:nth-child(3),
+//tbody> tr>:nth-child(3) { width: 6%; }
+//thead> tr>:nth-child(4),
+//tbody> tr>:nth-child(4) { width: 6%; }
+//thead> tr>:nth-child(5),
+//tbody> tr>:nth-child(5) { width: 5%; }
+//thead> tr>:nth-child(6),
+//tbody> tr>:nth-child(6) { width: 25%; }
+//thead> tr>:nth-child(7),
+//tbody> tr>:nth-child(7) { width: 1%; }
+thead> tr>:nth-child(1),
+thead> tr>:nth-child(2),
+thead> tr>:nth-child(5),
+thead> tr>:nth-child(7){
+  width: 76px;
+}
+th {
+    text-align: center;
+}
+
+.b{
+    font-weight: bold;
+}
+
+
+// .card .card-block,
+// .card .card-body{
+//     border: 1px solid #04a9f5 !important;
+//     border-radius: 5px !important;
+// }
+
+
+//ESTILOS PARA BOTON CONFIRMADO
+.button-green {
+    background-color: rgb(82, 213, 82);
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+}
+.button-gray {
+    background-color: gray;
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+}
+
+.hcid{
+  font-size: 10px !important;
+  line-height: 10px;
+}
+.historial-clinico .mat-list-item{
+  height: 70px !important;
+}
+
+.image-carousel{
+  max-width: 100%;
+  width: auto;
+  max-height: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+::ng-deep .modal-backdrop.over{
+  z-index: 1072 !important;
+}
+::ng-deep .picsum-img-wrapper{
+  max-height: 1000px;
+  background-color: #3b3b3b;
+  box-sizing: content-box;
+  text-align: center;
+}
+
+::ng-deep .carousel-indicators{
+  margin-bottom: 0;
+}
+
+::ng-deep .carousel-control-prev,
+::ng-deep.carousel-control-next{
+  align-items: end;
+  padding-bottom: 12px;
+}
+.oldPrice{
+  position: relative;
+  color: #3b3b3b;
+  opacity: .4;
+  font-weight: bold;
+  &:before{
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    height: 1px;
+    background: #4a4a4a;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+  }
+}
+
+#selectZonas{
+  border: 1px solid #ced4da;
+  border-radius: 0.2rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  ::ng-deep .select2-selection{
+    border: none !important;
+  }
+}
+.porcentaje{
+  position: absolute;
+  font-size: 10px;
+  color: #fff;
+  background: #0a6aa1;
+  border-radius: 4px;
+  padding: 0 4px;
+  top: -41%;
+  transform: rotate(-16deg);
+  left: -9px;
+
+}

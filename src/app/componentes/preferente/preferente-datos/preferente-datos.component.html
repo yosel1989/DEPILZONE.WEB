@@ -1,0 +1,156 @@
+<app-preferente-telefonos (mostrarCadenaTelefonos)="setTelefono($event)" [listaNumerosDetalle]="listaNumerosDetalle"></app-preferente-telefonos>
+<app-preferente-zona-corporal (strZonasCorporales)="concatenarZonasCorporales($event)" [listaZonaCorporalDetalle]="listaZonaCorporalDetalle" ></app-preferente-zona-corporal>
+
+<!-- UBIGEO -->
+<ng-template #modalUbigeo let-modal let-close="close">
+    <app-preferente-ubigeo
+        [listaMaestraDepartamentos] = "listaMaestra.departamentos"
+        [direccionDetalle] = "direccionDetalle"
+        [modal] = "modalUbigeoRef"
+        (direccion)="setDireccion($event)">
+    </app-preferente-ubigeo>
+</ng-template>
+
+<app-preferente-observacion (mostrarObservacion)="setObservacion($event)" [listaObservacionesDetalle]="listaObservacionesDetalle"></app-preferente-observacion>
+
+<!-- MODAL PREFERENTE CLIENTE -->
+<ng-template #modalPreferenteCliente let-modal let-close="close">
+    <app-preferente-cliente [idPreferente]="id" [modal]="modalPreferenteClienteRef" (eventCerrarModal)="cerrarModal()"></app-preferente-cliente>
+</ng-template>
+
+<ngx-spinner
+    [template]="rutaImageSpinner" >
+    <p style="color: white" > Cargando... </p>
+</ngx-spinner>
+
+<!-- COMPONENTE -->
+<form [formGroup]="frmPreferenteDatos">
+
+    <div class="modal-header card-header">
+        <h5 class="modal-title">Datos de preferente</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+            (click)="cerrarModal()"><span aria-hidden="true">&times;</span></button>
+    </div>
+
+    <div class="modal-body card-body">
+        <div class="border rounded legend p-3 mb-3">
+          <label class="text-uppercase font-weight-bold">Cliente</label>
+          <div class="form-row">
+            <div class="col-md-6 mb-3 mb-lg-0">
+              <div class="form-floating " >
+                <input type="text" class="form-control" id="preNombres" formControlName="preNombres" placeholder=" " >
+                <label for="preNombres">Nombres <span class="text-danger">*</span></label>
+              </div>
+              <div *ngIf="submitted && f.preNombres.errors" class="invalid-feedback">
+                <div *ngIf="f.preNombres.errors.required">Ingrese un nombre</div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="form-floating " >
+                <input type="text" class="form-control" id="preApellidos" formControlName="preApellidos" placeholder=" " >
+                <label for="preApellidos">Apellidos <span class="text-danger">*</span></label>
+              </div>
+              <div *ngIf="submitted && f.preApellidos.errors" class="invalid-feedback">
+                <div *ngIf="f.preApellidos.errors.required">Ingrese los apellidos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border rounded legend p-3 mb-3">
+          <label class="text-uppercase font-weight-bold">Datos de contacto</label>
+          <div class="form-row">
+            <div class="col-md-6 mb-3">
+              <div class="form-floating " >
+                <input type="text" class="form-control" id="preEmail" formControlName="preEmail" placeholder=" " >
+                <label for="preEmail">Correo electrónico</label>
+              </div>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <div class="form-floating form-button">
+                <input  type="text" id="preNumeros" class="form-control" formControlName="preNumeros" placeholder=" " (click)="abrirModalTelefono()"/>
+                <label for="preNumeros">Teléfonos de contacto</label>
+                <button type="button" ngbTooltip="Agregar teléfonos" (click)="abrirModalTelefono()"><i class="mdi mdi-phone-log"></i></button>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <div class="form-floating form-button">
+                <input  type="text" id="preDireccion" class="form-control text-uppercase" formControlName="preDireccion" placeholder=" " (click)="abrirModalUbigeo(modalUbigeo)"/>
+                <label for="preDireccion">Dirección</label>
+                <button type="button" ngbTooltip="Seleccionar ubicación" (click)="abrirModalUbigeo(modalUbigeo)"><i class="mdi mdi-map-marker-outline"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border rounded legend p-3 mb-3">
+          <label class="text-uppercase font-weight-bold">Datos adicionales</label>
+
+          <div class="form-row">
+
+            <div class="col-md-6 mb-3">
+              <div class="form-floating">
+                <select class="form-select" id="preIdMedioContacto" formControlName="preIdMedioContacto" >
+                  <option select value=''>...Seleccionar...</option>
+                  <option *ngFor="let medioContacto of listaMaestra.mediosContactos" [value]="medioContacto.id">{{ medioContacto.nombre }}</option>
+                </select>
+                <label for="preIdMedioContacto">Medio de Contacto <span class="text-danger">*</span></label>
+              </div>
+            </div>
+
+            <div class="mb-3 col-md-6">
+              <div class="form-floating " >
+                <input type="text" class="form-control" id="prePromocion" formControlName="prePromocion" placeholder=" " >
+                <label for="prePromocion">Promoción</label>
+              </div>
+            </div>
+
+            <div class="mb-3 col-12">
+              <div class="form-floating form-button">
+                <input  type="text" id="preZonasCorporal" class="form-control text-uppercase" formControlName="preZonasCorporal" placeholder=" " (click)="abrirModalZonaCorporal()"/>
+                <label for="preZonasCorporal">Zonas corporales</label>
+                <button type="button" ngbTooltip="Seleccionar zonas" (click)="abrirModalZonaCorporal()"><i class="mdi mdi-human"></i></button>
+              </div>
+            </div>
+
+            <div class="mb-3 col-12">
+              <div class="form-floating">
+                <select class="form-select" id="preIdTeleoperadorAsignado" formControlName="preIdTeleoperadorAsignado" (change)="onSelectTeleoperador($event.target.value)">
+                  <option select value=''>...Seleccionar...</option>
+                  <option *ngFor="let operador of listaMaestra.teleoperadores" [value]="operador.idUsuario">{{ operador.nombre }}</option>
+                </select>
+                <label for="preIdTeleoperadorAsignado">Asignado a:</label>
+              </div>
+            </div>
+
+            <div class="mb-3 col-6">
+              <div class="form-floating">
+                <select class="form-select" id="preIdEstado" formControlName="preIdEstado" >
+                  <option *ngFor="let estado of  listaMaestra.estado" [value]="estado.id">{{ estado.descripcion }}</option>
+                </select>
+                <label for="preIdEstado">Estado</label>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-floating">
+                <div class="textarea" (click)="abrirModalComentario()">
+                  <textarea  id="preObservacion" formControlName="preObservacion" placeholder=" " class="form-control" ></textarea>
+                  <label for="preObservacion">Observación</label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+    </div>
+
+    <div class="modal-footer card-footer">
+        <button type="button" class="btn btn-outline-primary mr-auto" (click)="abrirPreferenteCliente(modalPreferenteCliente)"><i class="feather icon-user"></i>Cliente</button>
+        <button type="button" class="btn btn-outline-primary" (click)="preferenteGrabar()"><i class="feather icon-save"></i>Guardar</button>
+        <button type="button" class="btn btn-outline-danger"  (click)="cerrarModal()"><i class="feather icon-slash"></i>Cancelar</button>
+    </div>
+</form>

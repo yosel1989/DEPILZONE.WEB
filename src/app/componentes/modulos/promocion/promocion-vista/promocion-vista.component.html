@@ -1,0 +1,126 @@
+<!-- FILTRO GRILLA -->
+<div id="hidden-btn" style="visibility: hidden"></div>
+  <div class="px-0 col-12 sticky-header" stickyClass="header--sticky">
+
+    <app-card cardTitle="PROMOCIÓN" [options]="true" [customHeader]="false" >
+
+      <form>
+
+        <div *ngIf="isMobile()" class="form-floating">
+          <select class="form-select" id="selectPromocion" (change)="obtenerPromocionDetalle($event.target.value)">
+            <option *ngFor="let promocion of promociones; let indice = index" [value]="promocion.idPromocion">{{ promocion.descripcion }}</option>
+          </select>
+          <label for="selectPromocion">Seleccionar Promoción</label>
+        </div>
+
+        <div>
+          <ng-select2 [data]="dataCategoria" [options]="options" [formControl]="categoria" [value]="categoria.value"></ng-select2>
+        </div>
+
+        <ngb-accordion #acc>
+          <ngb-panel [title]="promociones[active]?.descripcion">
+            <ng-template ngbPanelContent>
+              <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-pills mb-2 p-0 p-md-3">
+                <li *ngFor="let promocion of promociones; let indice = index" [ngbNavItem]="indice">
+                  <a *ngIf="!isMobile()" (click)="obtenerPromocionDetalle(promocion.idPromocion);acc.collapseAll()" ngbNavLink>{{ promocion.descripcion }}</a>
+                </li>
+              </ul>
+              <div [ngbNavOutlet]="nav" class="mt-2"></div>
+            </ng-template>
+          </ngb-panel>
+        </ngb-accordion>
+
+      </form>
+    </app-card>
+  </div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <app-card [hidHeader]="true" [options]="false" [customHeader]="false">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+
+          <table>
+            <thead id="zonaCondicion">
+            <tr>
+              <th>CONDICIONES</th>
+              <th>PERIODO</th>
+              <th>FILTRAR</th>
+            </tr>
+            </thead>
+            <tbody #tbodyCondicion>
+            <tr id="trCondicion">
+              <td>
+                <span *ngIf="loadingCondicionado">Cargando</span>
+                <span *ngIf="!loadingCondicionado">{{ promocionCondicionado.condicion }}</span>
+              </td>
+              <td style="text-align: center;">
+                <span style="font-weight: bold; color:blue;">{{promocionCondicionado.periodo }}</span>
+                <br>
+                <span style="font-weight: bold; color:green;">{{promocionCondicionado.dias }}</span></td>
+              <td style="border: 2px solid #454545;">
+                <input class="text-center" type="text" placeholder="Filrar por zona" [formControl]="filtrarZona"/>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+
+
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-12">
+
+            <div class="column">
+              <h5>PRECIO MUJER</h5>
+              <table>
+                <thead id="zonaMujer">
+                <tr>
+                  <th>ZONA CORPORAL</th>
+                  <!--<th class="precio-base-corto" title="Precio base">PB</th>-->
+                  <th class="precio-base-largo" title="Precio base">Precio Base (S/)</th>
+                  <th *ngFor="let col of columnasPrecioBloque"><span class="rango-sesion">{{ col.columnaBloque }}</span></th>
+                </tr>
+                </thead>
+                <tbody #tbodyMujer>
+                <tr *ngFor="let promoDetalle of _promocionDetallesMujerFilter | async">
+                  <td>{{ promoDetalle.zone }}</td>
+                  <td style="text-align: right;">{{ promoDetalle.price }}</td>
+                  <td *ngFor="let precioBloque of promoDetalle.priceBlocks">
+                    <span style="float:right;">{{precioBloque.price }}</span>
+                    <i class="fas fa-copy" (click)="onClickTemplate($event, promoDetalle.idPromotion)" title="Copiar plantilla"></i>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="column">
+              <h5>PRECIO HOMBRE</h5>
+              <table>
+                <thead id="zonaHombre"><tr>
+                  <th>ZONA CORPORAL</th>
+                  <!--<th class="precio-base-corto" title="Precio base">PB</th>-->
+                  <th class="precio-base-largo" title="Precio base">Precio Base (S/)</th>
+                  <th *ngFor="let col of columnasPrecioBloque"><span class="rango-sesion">{{ col.columnaBloque }}</span></th>
+                </tr></thead>
+                <tbody #tbodyHombre>
+                <tr *ngFor="let promoDetalle of _promocionDetallesHombreFilter | async">
+                  <td>{{ promoDetalle.zone }}</td>
+                  <td style="text-align: right;">{{ promoDetalle.price }}</td>
+                  <td *ngFor="let precioBloque of promoDetalle.priceBlocks">
+                    <span style="float:right;">{{precioBloque.price}}</span>
+                    <i class="fas fa-copy" (click)="clickPlantilla($event, promoDetalle.idPromotion)" title="Copiar plantilla"></i>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+
+        </div>
+      </div>
+    </app-card>
+  </div>
+</div>
+

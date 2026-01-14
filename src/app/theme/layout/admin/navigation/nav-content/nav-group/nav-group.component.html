@@ -1,0 +1,35 @@
+<ng-container *ngIf="item.visible">
+  <div class="header-logo">
+    <img [src]="usuarioActual.foto" alt="usuarioActual.nombre" class="rounded-circle2">  
+    <div class="row">  
+      <div class="col-sm-12" style="font-size:small">
+
+        <div class="col-sm pcoded-menu-caption" style="text-align: left;">
+          <span>{{usuarioActual.nombre | slice: 0:14}}</span>
+        </div>
+        <div class="col-sm pcoded-menu-caption" style="text-align: left; font-size: 9px;">
+          <span>{{usuarioActual.perfil | slice: 0:10}} - {{usuarioActual.sede }}</span>
+        </div>
+        <div class="col-sm pcoded-menu-caption" style="text-align: left;">
+          <span><a [routerLink]="['/CambiarClave']">CAMBIAR CLAVE</a></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  
+  <br>
+  <br>
+  <br>
+  <hr>
+  <ng-container *ngFor="let item of item.children">
+    <app-nav-group *ngIf="item.type=='group'" [item]="item"></app-nav-group>
+    <app-nav-collapse *ngIf="item.type=='collapse'" [item]="item"></app-nav-collapse>
+    <app-nav-item *ngIf="item.type=='item'" [item]="item"></app-nav-item>
+  </ng-container>
+
+  <ng-container>
+    <app-nav-item [item]="itemSalir" (click)="Lock()"></app-nav-item>
+  </ng-container>
+
+</ng-container>

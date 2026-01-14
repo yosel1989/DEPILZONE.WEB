@@ -1,0 +1,60 @@
+﻿<div class="modal-content">
+    <div class="modal-header card-header">
+        <h5 class="modal-title">Agendar Cita</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="cerrarModal()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body card-body">
+
+            <div class="row mx-0">
+              <div class="col-12 col-md-4 mb-3">
+                <div class="border rounded-grant overflow-hidden shadow service">
+                  <a class="d-block" matRipple [routerLink]="['/Cita', 0 , AccionCita.NUEVA ,idCliente]" (click)="cerrarModal()" target="_blank">
+                    <div class="p-4 bg-primary">
+                      <img src="assets/images/services/servicio1.png" width="100%" height="auto">
+                      <h4 class="text-center text-uppercase text-white rounded-grant bg-primary position-relative py-2 px-3 mb-0 mx-5 mt-n3 fs-16px">Depilación Laser</h4>
+                    </div>
+                    <div class="p-4 bg-white text-center">
+                      <span class="h5 mb-0 fs-18px">Agendar Cita</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 mb-3">
+                <div class="border rounded-grant overflow-hidden shadow service">
+                  <a class="d-block" matRipple [routerLink]="['/Cita', 0 , AccionCita.NUEVA ,idCliente]" (click)="cerrarModal()" target="_blank">
+                    <div class="p-4 bg-primary">
+                      <img src="assets/images/services/servicio1.png" width="100%" height="auto">
+                      <h4 class="text-center text-uppercase text-white rounded-grant bg-primary position-relative py-2 px-3 mb-0 mx-5 mt-n3 fs-16px">Aclaramiento</h4>
+                    </div>
+                    <div class="p-4 bg-white text-center">
+                      <span class="h5 mb-0 fs-18px">Agendar Cita</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="col-12 col-md-4 mb-3">
+                <div class="border rounded-grant overflow-hidden shadow service">
+                  <a class="d-block" matRipple target="_blank" [routerLink]="['/Corporal360/Cronograma', 0 , AccionCita.NUEVA ,idCliente]"  (click)="cerrarModal()">
+                    <div class="p-4 bg-primary">
+                      <img src="assets/images/services/corporal-360.png" width="100%" height="auto">
+                      <h4 class="text-center text-uppercase text-white rounded-grant bg-primary position-relative py-2 px-3 mb-0 mx-5 mt-n3 fs-16px">Corporal 360</h4>
+                    </div>
+                    <div class="p-4 bg-white text-center">
+                      <span class="h5 mb-0 fs-18px">Agendar Cita</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+    </div>
+    <div class="modal-footer card-footer">
+        <div class="form-row float-right">
+            <button type="reset" class="btn btn-outline-danger" (click)="cerrarModal()"><i
+                    class="feather icon-slash"></i>Cerrar</button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,41 @@
+﻿<div class="auth-wrapper">
+    <div class="auth-content">
+        <div class="auth-bg">
+            <span class="r"></span>
+            <span class="r s"></span>
+            <span class="r s"></span>
+            <span class="r"></span>
+        </div>
+        <div class="card">
+            <div class="card-body text-center">
+                <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                <div class="mb-4">
+                    <img src="assets/images/logo.png" class="img-fluid w-75 p-3" alt="Responsive image">
+                </div>
+                <h3 class="mb-4">INICIAR SESIÓN</h3>
+                <div class="mb-3">
+                    <input type="text" formControlName="username" class="form-control text-uppercase" [ngClass]="{ 'is-invalid': submitted && f.username.errors }" placeholder="Usuario" />
+                    <div *ngIf="submitted && f.username.errors" class="invalid-feedback">
+                        <div *ngIf="f.username.errors.required">Usuario es requerido</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <input type="password" formControlName="password" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" placeholder="Contraseña"/>
+                    <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                        <div *ngIf="f.password.errors.required">Contraseña es requerida</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button [disabled]="loading" class="btn btn-info">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                        INGRESAR
+                    </button>
+                </div>
+
+                <!-- <p class="mb-2 text-muted">¿Olvidaste tu clave? <a href="auth-reset-password.html">Recuperar</a></p> -->
+
+            </form>
+            </div>
+        </div>
+    </div>
+</div>

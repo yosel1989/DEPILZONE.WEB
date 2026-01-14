@@ -1,0 +1,38 @@
+    <form [formGroup]="frmAsignar">
+            
+            <div class="modal-header card-header">
+                <h5 class="modal-title">Reasignación de preferente</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" 
+                (click)="cerrarModal()"><span aria-hidden="true">&times;</span></button>
+            </div>
+
+            <div class="modal-body card-body">
+                
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend"><span class="input-group-text" for="asignarObservacion">Observación</span></div>
+                            <textarea class="form-control" formControlName="asignarObservacion" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <div class="input-group input-group-sm">
+                            <div class="input-group-prepend"><label class="input-group-text" for="asignarIdTeleoperadorAsignado">Asignado a:</label></div>
+                            <select class="custom-select" formControlName="asignarIdTeleoperadorAsignado">
+                                <option select value=''>...Seleccionar...</option>
+                                <option *ngFor="let operador of listaTeleoperadorConfirmado" [value]="operador.idUsuario">{{ operador.nombre }}</option>
+                            </select>
+                            <div class="input-group-prepend"><button type="button" class="btn btn-primary btn-sm" (click)="escanearTeleoperador()"><i class="feather icon-target"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer card-footer">
+                <label type="button" class="btn btn-outline-primary" (click)="preferenteAsignar();"><i class="feather icon-save"></i></label>
+            </div>
+
+    </form>

@@ -1,0 +1,10 @@
+::ng-deep.swal2-container {
+    z-index: 100000;
+}
+
+textarea:disabled {
+    background: #E0F5FE;
+  }
+.form-control[readonly]{
+  background-color: #fff;
+}

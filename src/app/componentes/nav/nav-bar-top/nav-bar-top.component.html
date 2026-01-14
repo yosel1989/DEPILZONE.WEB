@@ -1,0 +1,27 @@
+<div class="container-fluid d-flex align-items-stretch justify-content-between popins sticky-top shadow" id="NavBarTop">
+  <div class="d-flex align-items-stretch justify-content-between flex-lg-grow-1 overflow-auto" >
+    <div class="ml-auto align-middle d-flex">
+      <div *ngFor="let o of options" class="my-auto">
+        <container-element [ngSwitch]="o.type">
+          <ng-container *ngSwitchCase="'button'">
+            <button *ngIf="o.visible" matRipple [class]="o.class" (click)="o.onClick()">
+              <fontawesome-svg *ngIf="o.icon" width="24" height="24" [icon]="o.icon" [type]="o.iconType" class="mr-2"></fontawesome-svg>
+              {{ o.text }}
+            </button>
+          </ng-container>
+          <ng-container *ngSwitchCase="'dropdown'">
+            <div ngbDropdown class="d-inline-block menu position-relative" container="body" display="dynamic" >
+              <button *ngIf="o.visible" matRipple [class]="o.class" (click)="o.onClick()" ngbDropdownToggle placement="end-bottom">
+                <fontawesome-svg *ngIf="o.icon" width="24" height="24" [icon]="o.icon" [type]="o.iconType" class="mr-2"></fontawesome-svg>
+                {{ o.text }}
+              </button>
+              <div ngbDropdownMenu class="menu popins" placement="end-bottom">
+                <button *ngFor="let i of o.items" ngbDropdownItem>{{ i.text }}</button>
+              </div>
+            </div>
+          </ng-container>
+        </container-element>
+      </div>
+    </div>
+  </div>
+</div>
